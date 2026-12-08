@@ -651,37 +651,6 @@
       100% { top: 100%; }
     }
 
-    /* strip */
-    .strip {
-      background: var(--dark-2);
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 18px 0;
-      overflow: hidden;
-    }
-    .strip-items {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-    }
-    .strip-item {
-      color: rgba(255, 255, 255, 0.7);
-      font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: var(--transition);
-    }
-    .strip-item:hover { color: var(--white); transform: translateY(-2px); }
-    .strip-item i { color: var(--primary); font-size: 1.1rem; transition: transform var(--transition); }
-    .strip-item:hover i { transform: rotate(12deg) scale(1.15); }
-    .strip-divider { color: rgba(255, 255, 255, 0.15); font-weight: 300; }
-
     /* about preview – image fills its box completely (no blank area) */
     .about-preview {
       display: grid;
@@ -951,7 +920,7 @@
     .cta-dark .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; position: relative; }
     .cta-dark .cta-tags { margin-top: 20px; font-size: 0.8rem; opacity: 0.5; }
 
-    /* contact – one common card */
+    /* contact – compact enquiry card */
     .contact-section { background: var(--off-white); }
     .contact-head { margin-bottom: 32px; }
 
@@ -1393,6 +1362,7 @@
   <nav class="navbar" id="navbar" aria-label="Main navigation">
     <div class="container">
       <a href="index.html" class="logo">
+        <!-- Add logo.png in this folder; used in the navigation and footer. -->
         <img src="logo.png" alt="Gee Tech Service logo" id="logoImg" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-block';">
         <span class="logo-text-fallback" id="logoFallback">GEE <span>TECH</span></span>
         <span class="logo-copy">
@@ -1430,11 +1400,11 @@
 
   <!-- floating actions -->
   <div class="floating-actions">
-    <a href="https://wa.me/919566172562" target="_blank" rel="noopener" class="fab fab-whatsapp" aria-label="WhatsApp">
+    <a href="https://wa.me/917603842166" target="_blank" rel="noopener" class="fab fab-whatsapp" aria-label="WhatsApp">
       <i class="bi bi-whatsapp"></i>
       <span class="fab-tooltip">Chat on WhatsApp</span>
     </a>
-    <a href="tel:+919566172562" class="fab fab-call" aria-label="Call">
+    <a href="tel:+917603842166" class="fab fab-call" aria-label="Call">
       <i class="bi bi-telephone-fill"></i>
       <span class="fab-tooltip">Call Us Now</span>
     </a>
@@ -1442,6 +1412,7 @@
 
   <!-- hero -->
   <section class="hero" id="home">
+    <!-- Add image1.png in the same folder as index.html for the homepage hero background. -->
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-glow"></div>
@@ -1459,32 +1430,18 @@
         <div class="stat-item"><div class="stat-number"><span class="counter" data-target="25">0</span>+</div><div class="stat-label">Years Experience</div></div>
         <div class="stat-item"><div class="stat-number">MEI</div><div class="stat-label">Technical Services</div></div>
         <div class="stat-item"><div class="stat-number"><span class="counter" data-target="4">0</span></div><div class="stat-label">Core Disciplines</div></div>
-        <div class="stat-item"><div class="stat-number"><span class="counter" data-target="100">0</span>+</div><div class="stat-label">Projects Executed</div></div>
+        <div class="stat-item"><div class="stat-number"><span class="counter" data-target="3">0</span></div><div class="stat-label">Named Industrial Clients</div></div>
       </div>
     </div>
     <div class="scroll-cue"><span>Scroll</span><div class="bar"></div></div>
   </section>
 
-  <!-- strip -->
-  <div class="strip">
-    <div class="container strip-items">
-      <span class="strip-item"><i class="bi bi-award"></i> 25+ Years</span>
-      <span class="strip-divider">|</span>
-      <span class="strip-item"><i class="bi bi-tools"></i> Mechanical</span>
-      <span class="strip-divider">|</span>
-      <span class="strip-item"><i class="bi bi-lightning"></i> Electrical</span>
-      <span class="strip-divider">|</span>
-      <span class="strip-item"><i class="bi bi-graph-up-arrow"></i> Instrumentation</span>
-      <span class="strip-divider">|</span>
-      <span class="strip-item"><i class="bi bi-box"></i> Container Works</span>
-    </div>
-  </div>
-
   <!-- about preview – image fills the whole box -->
   <section class="section-padding">
     <div class="container about-preview">
       <div class="about-image reveal-left">
-        <img src="image3.png" alt="Gee Tech Service industrial work" loading="lazy" decoding="async">
+        <!-- Add image3.png in the same folder as index.html for the About preview image. -->
+        <img src="image3.png" alt="Industrial site work by Gee Tech Service" loading="lazy" decoding="async">
       </div>
       <div class="about-text reveal-right">
         <span class="section-label">Who We Are</span>
@@ -1501,7 +1458,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="section-label">Built Around Execution</span>
-        <h2 class="section-title">Engineered for Reliability.</h2>
+        <h2 class="section-title">Built Around Reliable Execution.</h2>
         <p class="section-sub">Industrial projects demand more than technical knowledge. They demand discipline, accuracy and dependable execution.</p>
       </div>
       <div class="why-grid stagger-children">
@@ -1579,6 +1536,7 @@
       <div class="clients-grid stagger-children">
         <!-- Orchid Pharma -->
         <div class="client-card">
+          <!-- Add orchid_pharma.png: a genuine Orchid Pharma project/site photo, if authorised. -->
           <div class="client-image" style="background-image:url('orchid_pharma.png');" role="img" aria-label="Orchid Pharma facility"></div>
           <div class="client-name">Orchid Pharma</div>
           <div class="client-tag">Integrated Pharmaceutical Solutions</div>
@@ -1587,6 +1545,7 @@
         </div>
         <!-- Covestro -->
         <div class="client-card">
+          <!-- Add covestro.png: a genuine Covestro project/site photo, if authorised. -->
           <div class="client-image" style="background-image:url('covestro.png');" role="img" aria-label="Covestro facility"></div>
           <div class="client-name">Covestro</div>
           <div class="client-tag">Advanced Polymer &amp; Materials Solutions</div>
@@ -1595,6 +1554,7 @@
         </div>
         <!-- Arkema -->
         <div class="client-card">
+          <!-- Add arkema.png: a genuine Arkema project/site photo, if authorised. -->
           <div class="client-image" style="background-image:url('arkema.png');" role="img" aria-label="Arkema facility"></div>
           <div class="client-name">Arkema</div>
           <div class="client-tag">Specialty Materials &amp; Industrial Solutions</div>
@@ -1612,7 +1572,7 @@
       <p>Talk to our team about your installation, execution, fabrication or commissioning requirements.</p>
       <div class="btn-group">
         <a href="#contact" class="btn-primary">Request a Quote <i class="bi bi-arrow-right"></i></a>
-        <a href="#contact" class="btn-outline-light">Book Appointment</a>
+        <a href="https://wa.me/917603842166" target="_blank" rel="noopener" class="btn-outline-light">Chat on WhatsApp <i class="bi bi-whatsapp"></i></a>
       </div>
       <div class="cta-tags">Mechanical • Electrical • Instrumentation • Container Works</div>
     </div>
@@ -1631,15 +1591,7 @@
           <div class="contact-details">
             <div class="detail">
               <span class="detail-icon"><i class="bi bi-telephone"></i></span>
-              <div class="detail-text"><small>Phone</small><a href="tel:+919566172562">+91 95661 72562</a></div>
-            </div>
-            <div class="detail">
-              <span class="detail-icon"><i class="bi bi-envelope"></i></span>
-              <div class="detail-text"><small>Email</small><span>[EMAIL ADDRESS]</span></div>
-            </div>
-            <div class="detail">
-              <span class="detail-icon"><i class="bi bi-geo-alt"></i></span>
-              <div class="detail-text"><small>Address</small><span>[COMPANY ADDRESS]</span></div>
+              <div class="detail-text"><small>Phone</small><a href="tel:+917603842166">+91 76038 42166</a></div>
             </div>
           </div>
         </div>
@@ -1711,7 +1663,7 @@
         </div>
         <div><h4>Company</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="clients.html">Clients</a></li><li><a href="#contact">Contact</a></li></ul></div>
         <div><h4>Services</h4><ul><li><a href="instrumentation.html">Instrumentation</a></li><li><a href="electrical.html">Electrical</a></li><li><a href="mechanical.html">Mechanical</a></li><li><a href="container-works.html">Container Works</a></li></ul></div>
-        <div><h4>Contact</h4><ul><li><a href="tel:+919566172562">+91 95661 72562</a></li><li>[EMAIL ADDRESS]</li><li>[COMPANY ADDRESS]</li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="tel:+917603842166">+91 76038 42166</a></li><li><a href="https://wa.me/917603842166" target="_blank" rel="noopener">WhatsApp Us</a></li></ul></div>
       </div>
       <div class="footer-bottom"><span>© 2026 Gee Tech Service. All Rights Reserved.</span><span>Designed for industrial excellence.</span></div>
     </div>
@@ -1924,9 +1876,21 @@
           feedback.textContent = 'Please enter a valid email address.';
           return;
         }
+        const companyVal = document.getElementById('company').value.trim();
+        const messageText = [
+          'Hello Gee Tech Service, I would like to make an enquiry.',
+          'Name: ' + nameEl.value.trim(),
+          companyVal ? 'Company: ' + companyVal : '',
+          'Phone: ' + phoneEl.value.trim(),
+          emailVal ? 'Email: ' + emailVal : '',
+          'Service: ' + serviceEl.value,
+          'Requirement: ' + messageEl.value.trim()
+        ].filter(Boolean).join('\\n');
+
         feedback.style.color = '#2e7d32';
-        feedback.textContent = '✅ Thank you. Your enquiry has been received. Our team will review your requirement and get back to you.';
-        form.reset();
+        feedback.textContent = 'Opening WhatsApp with your enquiry. Please press Send in WhatsApp to submit it.';
+        const whatsappUrl = 'https://wa.me/917603842166?text=' + encodeURIComponent(messageText);
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       });
 
       // smooth scroll for in-page anchors

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Our Services | Gee Tech Service</title>
+<meta name="theme-color" content="#0B1117">
+<meta name="description" content="Gee Tech Service delivers Instrumentation, Electrical, Mechanical and Container Works services across the project lifecycle — installation, commissioning, maintenance and breakdown support.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!--
+IMAGE FILES TO ADD IN THE SAME FOLDER AS THIS HTML FILE:
+logo.png    = Gee Tech Service logo (also used as browser favicon)
+image1.png  = Wide industrial/project hero photograph (dark overlay is applied)
+image2.png  = Instrumentation / control panel / calibration work photograph
+image3.png  = Electrical panel / cable installation photograph
+image4.png  = Mechanical equipment / piping / fabrication photograph
+image5.png  = Container fabrication / modification photograph
+image6.png  = Wide industrial team / plant / project photograph for the bottom CTA banner
+Keep these exact filenames, or update the matching CSS url(...) references below.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#D9635F;--primary-dark:#B8433F;--primary-light:#E88984;--dark:#0B1117;--dark-2:#111922;--white:#fff;--off-white:#F5F7F8;--text-dark:#17202A;--font-heading:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;--transition:.3s cubic-bezier(.25,.46,.45,.94);--slow:.6s cubic-bezier(.16,1,.3,1);--nav-h:62px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a:focus-visible,button:focus-visible{outline:3px solid var(--primary-light);outline-offset:3px}
+body{font-family:var(--font-body);background:var(--white);color:var(--text-dark);line-height:1.6;overflow-x:hidden}
+img,svg,video{max-width:100%;height:auto}
+h1,h2,h3,h4,p,a,li{overflow-wrap:break-word}
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left))}
+.section-padding{padding:90px 0}
+.section-label{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--primary);font-weight:600;display:inline-block;margin-bottom:10px;border-left:3px solid var(--primary);padding-left:12px}
+.section-title{font-family:var(--font-heading);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:18px;color:var(--dark)}
+.section-sub{font-size:1.1rem;color:#2d3a47;max-width:640px}
+.btn-primary,.btn-outline-light,.btn-outline-dark{display:inline-flex;align-items:center;gap:8px;border-radius:4px;font-size:.95rem;text-decoration:none;cursor:pointer;transition:var(--transition);min-height:44px}
+.btn-primary{background:var(--primary);color:#fff;font-weight:600;padding:14px 32px;border:none}
+.btn-primary i,.btn-outline-dark i{transition:transform .25s}
+.btn-primary:hover{background:var(--primary-dark);box-shadow:0 10px 26px rgba(217,99,95,.35);transform:translateY(-2px)}
+.btn-primary:hover i,.btn-outline-dark:hover i{transform:translateX(6px)}
+.btn-outline-light{color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:12px 28px;font-weight:500}
+.btn-outline-light:hover{background:#fff;color:var(--dark);transform:translateY(-2px)}
+.btn-outline-dark{color:var(--dark);border:1.5px solid rgba(0,0,0,.2);padding:12px 28px;font-weight:500}
+.btn-outline-dark:hover{background:var(--dark);color:#fff;transform:translateY(-2px)}
+/* navbar */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:999;padding:16px 0;transition:all .35s;background:transparent}
+.navbar.scrolled{background:rgba(11,17,23,.96);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.06);padding:10px 0;box-shadow:0 6px 30px rgba(0,0,0,.2)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo img{height:42px;width:auto;display:block}
+.logo-text-fallback{font-family:var(--font-heading);font-weight:700;font-size:1.6rem;color:#fff;display:none}
+.logo-text-fallback span,.brand-name span{color:var(--primary)}
+.logo-copy{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:var(--font-heading);font-weight:700;font-size:1.15rem;color:#fff;letter-spacing:.5px}
+.brand-tagline{font-size:.68rem;color:rgba(255,255,255,.55);letter-spacing:.6px;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-weight:500;font-size:.95rem;transition:var(--transition);position:relative}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:var(--transition)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.dropdown{position:relative}
+.dropdown>a{display:flex;align-items:center;gap:4px}
+.dropdown>a i{font-size:.7rem;transition:transform .3s}
+.dropdown:hover>a i,.dropdown.active>a i{transform:rotate(180deg)}
+.dropdown-menu{position:absolute;top:calc(100% + 12px);left:0;min-width:220px;background:var(--dark-2);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:10px 0;opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);transition:opacity .25s,transform .25s,visibility .25s;box-shadow:0 20px 40px rgba(0,0,0,.5);z-index:1000;list-style:none}
+.dropdown:hover .dropdown-menu,.dropdown.active .dropdown-menu{opacity:1;visibility:visible;transform:none}
+.dropdown-menu li a{display:block;padding:10px 20px;color:rgba(255,255,255,.75);font-weight:400;font-size:.9rem;border-left:2px solid transparent}
+.dropdown-menu li a:hover{background:rgba(255,255,255,.04);color:#fff;border-left-color:var(--primary);padding-left:24px}
+.dropdown-menu li a::after{display:none}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.book-appt{background:var(--primary);color:#fff;padding:10px 22px;border-radius:30px;font-size:.82rem;font-weight:600;text-decoration:none;transition:var(--transition);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.book-appt:hover{background:var(--primary-dark);box-shadow:0 8px 20px rgba(217,99,95,.35);transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:26px;height:2.5px;background:#fff;transition:var(--transition);border-radius:2px}
+.hamburger.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+/* floating */
+.floating-actions-left{position:fixed;left:20px;bottom:100px;z-index:997;display:flex;flex-direction:column;gap:14px}
+.fab-left{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;color:#fff;font-size:1.4rem;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:var(--transition);position:relative}
+.fab-tooltip-left{position:absolute;left:66px;top:50%;transform:translateY(-50%) translateX(-8px);background:var(--dark);color:#fff;padding:6px 14px;border-radius:4px;font-size:.8rem;white-space:nowrap;opacity:0;pointer-events:none;transition:var(--transition)}
+.fab-left:hover .fab-tooltip-left{opacity:1;transform:translateY(-50%)}
+.fab-whatsapp-left{background:#25D366}.fab-call-left{background:var(--primary)}
+.fab-left:hover{transform:scale(1.08) translateY(-2px)}
+/* hero */
+.page-hero{min-height:70vh;min-height:70svh;display:flex;align-items:center;position:relative;background:var(--dark);overflow:hidden}
+.page-hero-bg{position:absolute;inset:0;background:url('image1.png') center/cover no-repeat;opacity:.75;filter:brightness(.45) contrast(1.1);will-change:transform}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,17,23,.8),rgba(11,17,23,.3))}
+.page-hero-content{position:relative;z-index:2;max-width:860px;padding:140px 0 70px}
+.page-hero-content>*{opacity:0;animation:fadeInUp .7s ease forwards}
+.eyebrow{font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:var(--primary-light);font-weight:500;margin-bottom:16px;display:inline-block;border-left:3px solid var(--primary);padding-left:14px;animation-delay:.1s!important}
+.page-hero-content h1{font-family:var(--font-heading);font-size:clamp(2.2rem,6vw,4.2rem);font-weight:700;line-height:1.05;color:#fff;margin-bottom:20px;letter-spacing:-1px;animation-delay:.25s!important}
+.page-hero-content p{font-size:1.1rem;color:rgba(255,255,255,.82);max-width:700px;margin-bottom:14px;line-height:1.7;animation-delay:.4s!important}
+.page-hero-content p+p{animation-delay:.5s!important}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;animation-delay:.6s!important}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* sticky subnav */
+.subnav{position:sticky;top:var(--nav-h);z-index:900;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.08)}
+.subnav .container{display:flex;gap:10px;padding-top:12px;padding-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.subnav .container::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:30px;border:1.5px solid rgba(0,0,0,.12);color:var(--dark);text-decoration:none;font-size:.88rem;font-weight:600;transition:var(--transition)}
+.pill:hover{border-color:var(--primary);color:var(--primary)}
+.pill.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(217,99,95,.3)}
+/* discipline blocks */
+.disc{scroll-margin-top:calc(var(--nav-h) + 70px)}
+.disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.disc-grid>*{min-width:0}
+.disc.reverse .disc-grid{direction:rtl}.disc.reverse .disc-grid>*{direction:ltr}
+.tilt-wrap{perspective:1000px}
+.tilt{min-height:420px;border-radius:10px;background-size:cover;background-position:center;background-color:var(--dark-3,#17212B);box-shadow:0 24px 50px rgba(0,0,0,.18);transition:transform .15s ease-out,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.big-num{font-family:var(--font-heading);font-weight:700;font-size:clamp(4.5rem,10vw,7.5rem);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--primary);transition:color .9s ease .35s;display:block;margin-bottom:6px}
+.big-num.visible{color:var(--primary)}
+.disc h2{font-family:var(--font-heading);font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.15;margin-bottom:12px}
+.disc p{color:#2d3a47;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.chip{background:#fff;padding:7px 16px;border-radius:30px;font-size:.82rem;font-weight:500;color:var(--dark);border:1px solid rgba(0,0,0,.1);text-decoration:none;opacity:0;transform:scale(.6);transition:border-color var(--transition),color var(--transition),background* var(--transition)}
+.alt{background:var(--off-white)}.alt .chip{background:#fff}
+.chips.visible .chip{animation:pop .5s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(var(--i)*.09s + .2s)}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+/* matrix */
+.matrix-wrap{overflow-x:auto;margin-top:40px;border:1px solid rgba(0,0,0,.08);border-radius:8px;background:#fff;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:.92rem}
+th,td{padding:12px 16px;text-align:center;border-bottom:1px solid rgba(0,0,0,.06)}
+th{background:var(--dark);color:#fff;font-family:var(--font-heading);font-size:.82rem;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr.group td{background:var(--off-white);color:var(--primary);font-family:var(--font-heading);font-weight:700;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;text-align:left}
+tbody tr.row{opacity:0;transform:translateX(-18px);transition:opacity .5s ease,transform .5s ease,3*background* .2s}
+tbody tr.row.in{opacity:1;transform:none}
+tbody tr.row:hover{background:rgba(217,99,95,.05)}
+.tick{color:var(--primary);font-size:1.15rem;display:inline-block;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.56,.64,1) .25s}
+tr.in .tick{transform:scale(1)}
+.dash{color:rgba(0,0,0,.2)}
+/* lifecycle */
+.lifecycle{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:50px}
+.lc-step{flex:1;text-align:center;padding:0 10px}
+.lc-icon{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 10px 24px rgba(217,99,95,.3);transition:var(--transition)}
+.lc-step:hover .lc-icon{transform:translateY(-5px) rotate(-6deg)}
+.lc-step h4{font-family:var(--font-heading);font-size:1.1rem;margin-bottom:4px}
+.lc-step p{font-size:.88rem;color:#2d3a47}
+.lc-arrow{color:var(--primary);font-size:1.6rem;margin-top:24px;flex:0 0 auto}
+/* faq */
+.faq{max-width:860px;margin-top:36px}
+.faq-item{border-bottom:1px solid rgba(0,0,0,.1)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:none;text-align:left;padding:20px 0;min-height:56px;font-family:var(--font-heading);font-size:1.1rem;font-weight:600;color:var(--dark);cursor:pointer}
+.faq-q i{color:var(--primary);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 0 20px;color:#2d3a47}
+/* cta + footer */
+.cta-banner{background:url('image6.png') center/cover no-repeat;position:relative;padding:90px 20px;text-align:center}
+.cta-banner::before{content:'';position:absolute;inset:0;background:rgba(11,17,23,.8)}
+.cta-banner .container{position:relative;z-index:2}
+.cta-banner h2{font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,3rem);color:#fff;margin-bottom:12px}
+.cta-banner p{color:rgba(255,255,255,.7);max-width:560px;margin:0 auto 32px}
+.btn-group{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.contact-strip{background:var(--dark-2);padding:40px 0;border-top:1px solid rgba(255,255,255,.05)}
+.contact-strip .container{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.contact-strip h5{color:#fff;font-family:var(--font-heading);font-size:1rem;margin-bottom:4px}
+.contact-strip p{color:rgba(255,255,255,.5)}
+.footer{background:var(--dark);color:rgba(255,255,255,.5);padding:60px 0 30px;border-top:1px solid rgba(255,255,255,.04)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-brand img{height:32px}
+.footer h4{color:#fff;font-family:var(--font-heading);font-size:1.1rem;margin-bottom:16px}
+.footer ul{list-style:none}.footer li{margin-bottom:8px}
+.footer ul a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.95rem;transition:var(--transition)}
+.footer ul a:hover{color:#fff;padding-left:4px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.9rem}
+/* reveal */
+.reveal,.reveal-left,.reveal-right{opacity:0;transition:opacity .7s ease,transform .7s ease}
+.reveal{transform:translateY(30px)}.reveal-left{transform:translateX(-40px)}.reveal-right{transform:translateX(40px)}
+.visible.reveal,.visible.reveal-left,.visible.reveal-right{opacity:1;transform:none}
+/* ================= RESPONSIVE ================= */
+/* touch devices: no sticky hover / tooltips */
+@media(hover:none){
+.btn-primary:hover,.btn-outline-light:hover,.btn-outline-dark:hover,.book-appt:hover,.fab-left:hover{transform:none}
+.fab-tooltip-left{display:none}
+.dropdown:hover .dropdown-menu{opacity:0;visibility:hidden;transform:translateY(10px) scale(.96)}
+.dropdown.active .dropdown-menu{opacity:1;visibility:visible;transform:none}}
+/* large screens: 2K / 4K / TVs */
+@media(min-width:1600px){html{font-size:112.5%}.container{max-width:1500px}}
+@media(min-width:2200px){html{font-size:125%}.container{max-width:1800px}}
+/* small laptops / landscape tablets */
+@media(max-width:1200px){
+.disc-grid{gap:48px}.nav-links{gap:22px}.contact-strip .container{gap:20px}}
+/* tablets and below: hamburger menu */
+@media(max-width:992px){
+.navbar{padding:12px 0}.navbar.scrolled{padding:8px 0}
+.nav-links{display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--dark-2);position:absolute;top:100%;left:0;right:0;padding:12px 24px 20px;border-radius:0 0 8px 8px;border-top:1px solid rgba(255,255,255,.06);max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.nav-links.open{display:flex}
+.nav-links>li>a{display:flex;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:1rem}
+.nav-links a::after{display:none}
+.hamburger{display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.brand-tagline{display:none}
+.dropdown>a{justify-content:space-between}
+.dropdown-menu{position:static;background:transparent;border:none;box-shadow:none;padding:0 0 0 14px;margin:0;min-width:0;opacity:1;visibility:visible;transform:none;display:none;border-left:2px solid rgba(255,255,255,.1)}
+.dropdown:hover .dropdown-menu{display:none}
+.dropdown.active .dropdown-menu{display:block}
+.dropdown-menu li a{padding:12px 14px}
+.dropdown-menu li a:hover{padding-left:14px}
+.disc-grid{grid-template-columns:1fr;gap:32px}.disc.reverse .disc-grid{direction:ltr}
+.tilt{min-height:320px}
+.big-num{font-size:clamp(3.5rem,12vw,5.5rem)}
+.lifecycle{flex-direction:column;align-items:stretch;gap:18px}
+.lc-step{display:flex;align-items:center;gap:16px;text-align:left;padding:0}
+.lc-icon{margin:0;flex-shrink:0}
+.lc-arrow{display:block;transform:rotate(90deg);margin:0 0 0 24px;width:28px;height:28px;line-height:28px;font-size:1.3rem}
+.footer-grid{grid-template-columns:1fr 1fr}
+.contact-strip .container{grid-template-columns:1fr 1fr}}
+/* phones and small tablets */
+@media(max-width:768px){
+.section-padding{padding:64px 0}
+.section-sub{font-size:1rem}
+.label-full{display:none}
+.book-appt{padding:10px 14px}
+.logo img{height:36px}.brand-name{font-size:1rem}
+.page-hero{min-height:auto}
+.page-hero-content{padding:112px 0 48px}
+.page-hero-content p{font-size:1rem}
+.hero-cta{flex-direction:column;align-items:stretch}
+.hero-cta a,.btn-group a{justify-content:center;width:100%}
+.subnav .container{padding-top:10px;padding-bottom:10px;gap:8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.pill{scroll-snap-align:start;padding:8px 16px}
+.tilt{min-height:240px}
+.disc .btn-outline-dark{width:100%;justify-content:center}
+.chip{padding:9px 14px}
+table{min-width:640px;font-size:.85rem}
+th,td{padding:10px 12px}
+th:first-child,td:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:170px;box-shadow:2px 0 0 rgba(0,0,0,.05)}
+th:first-child{background:var(--dark)}
+tr.group td:first-child{background:var(--off-white)}
+.faq-q{font-size:1rem;padding:18px 0}
+.cta-banner{padding:64px 16px}
+.contact-strip{padding:32px 0}.contact-strip .container{text-align:left}
+.footer{padding:48px 0 24px}
+.footer-grid{grid-template-columns:1fr;gap:28px}
+.footer-bottom{flex-direction:column;text-align:center;align-items:center}
+.floating-actions-left{left:max(12px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));gap:10px}
+.fab-left{width:46px;height:46px;font-size:1.15rem}}
+/* small phones */
+@media(max-width:480px){
+.container{padding:0 max(16px,env(safe-area-inset-left))}
+.nav-links{padding:8px 16px 16px}
+.section-padding{padding:52px 0}
+.contact-strip .container{grid-template-columns:1fr}
+.lc-icon{width:60px;height:60px;font-size:1.4rem}
+.tilt{min-height:200px}
+.page-hero-content h1{letter-spacing:-.5px}
+.eyebrow{letter-spacing:3px}}
+/* very small phones */
+@media(max-width:360px){
+.brand-name{font-size:.9rem;letter-spacing:0}
+.logo{gap:8px}
+.book-appt{padding:8px 12px}
+.chip{font-size:.78rem}}
+/* short landscape phones */
+@media(max-height:480px) and (orientation:landscape){
+.page-hero{min-height:auto}
+.page-hero-content{padding:96px 0 36px}
+.nav-links{max-height:calc(100vh - 70px)}
+.floating-actions-left{bottom:12px}}
+@media(prefers-reduced-motion:reduce){
+.reveal,.reveal-left,.reveal-right,.chip,tbody tr.row,.page-hero-content>*{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+.tick{transform:none!important;transition:none!important}.big-num{color:var(--primary);transition:none}}
+</style>
+</head>
+<body>
+<div id="scrollProgress" style="position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-light));z-index:1100"></div>
+<nav class="navbar" id="navbar">
+<div class="container">
+<a href="index.html" class="logo">
+<img src="logo.png" alt="Gee Tech Service logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='inline-block'">
+<span class="logo-text-fallback" id="logoFallback">GEE <span>TECH</span></span>
+<span class="logo-copy"><span class="brand-name">GEE <span>TECH</span> SERVICE</span><span class="brand-tagline">Skilled Hands, Solid Results</span></span>
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li class="dropdown" id="servicesDropdown">
+<a href="services.html" id="dropdownToggle" class="active">Services <i class="bi bi-chevron-down"></i></a>
+<ul class="dropdown-menu">
+<li><a href="instrumentation.html">Instrumentation</a></li>
+<li><a href="electrical.html">Electrical</a></li>
+<li><a href="mechanical.html">Mechanical</a></li>
+<li><a href="container-works.html">Container Works</a></li>
+</ul>
+</li>
+<li><a href="clients.html">Clients</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+<div class="nav-actions">
+<a href="index.html#contact" class="book-appt"><i class="bi bi-calendar-check"></i><span class="label-full">Book Appointment</span></a>
+<button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false" type="button"><span></span><span></span><span></span></button>
+</div>
+</div>
+</nav>
+<div class="floating-actions-left">
+<a href="tel:+917603842166" class="fab-left fab-call-left" aria-label="Call"><i class="bi bi-telephone-fill"></i><span class="fab-tooltip-left">Call Now</span></a>
+<a href="https://wa.me/917603842166" class="fab-left fab-whatsapp-left" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i><span class="fab-tooltip-left">WhatsApp</span></a>
+</div>
+<!-- 1. HERO -->
+<section class="page-hero">
+<div class="page-hero-bg" id="heroBg"></div>
+<div class="page-hero-overlay"></div>
+<div class="container page-hero-content">
+<span class="eyebrow">OUR SERVICES</span>
+<h1>Four Disciplines. One Execution Partner.</h1>
+<p>Gee Tech Service is a multi-disciplinary technical service provider specializing in Mechanical, Electrical, and Instrumentation (MEI) solutions.</p>
+<p>With 25 years of industry experience, we support businesses across their entire project lifecycle — from installation to maintenance to breakdown support — so their operations run safely, efficiently, and without unplanned downtime.</p>
+<div class="hero-cta">
+<a href="#instrumentation" class="btn-primary">Explore Our Disciplines <i class="bi bi-arrow-right"></i></a>
+<a href="index.html#contact" class="btn-outline-light">Discuss Your Requirement</a>
+</div>
+</div>
+</section>
+<!-- 2. STICKY SUB-NAV -->
+<div class="subnav" id="subnav">
+<div class="container">
+<a href="#instrumentation" class="pill">Instrumentation</a>
+<a href="#electrical" class="pill">Electrical</a>
+<a href="#mechanical" class="pill">Mechanical</a>
+<a href="#container-works" class="pill">Container Works</a>
+</div>
+</div>
+<!-- 3. DISCIPLINE BLOCKS -->
+<section class="section-padding disc" id="instrumentation">
+<div class="container disc-grid">
+<div class="tilt-wrap reveal-left"><div class="tilt" style="background-image:url('image2.png')"></div></div>
+<div class="reveal-right">
+<span class="big-num">01</span>
+<h2>Instrumentation</h2>
+<p>Hands-on field expertise in installing, wiring, calibrating and commissioning industrial control and instrumentation systems — ensuring your plant's measurement and control infrastructure runs accurately and reliably.</p>
+<div class="chips">
+<a class="chip" style="--i:0" href="instrumentation/ic-panel-works.html">IC Panel Works</a>
+<a class="chip" style="--i:1" href="instrumentation/calibration.html">Calibration</a>
+<a class="chip" style="--i:2" href="instrumentation/cable-tray-installation.html">Cable Tray Installation</a>
+<a class="chip" style="--i:3" href="instrumentation/panel-wiring.html">Panel Wiring</a>
+<a class="chip" style="--i:4" href="instrumentation/commissioning.html">Commissioning</a>
+</div>
+<a href="instrumentation.html" class="btn-outline-dark">View Full Details <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</section>
+<section class="section-padding disc reverse alt" id="electrical">
+<div class="container disc-grid">
+<div class="tilt-wrap reveal-right"><div class="tilt" style="background-image:url('image3.png')"></div></div>
+<div class="reveal-left">
+<span class="big-num">02</span>
+<h2>Electrical</h2>
+<p>Complete electrical execution from panel erection to final termination. We ensure every connection is safe, every cable is properly routed, and every system is built to perform without failure.</p>
+<div class="chips">
+<a class="chip" style="--i:0" href="electrical/electrical-panel-work.html">Panel Work</a>
+<a class="chip" style="--i:1" href="electrical/panel-erection.html">Panel Erection</a>
+<a class="chip" style="--i:2" href="electrical/cable-tray-fabrication.html">Tray Fabrication &amp; Erection</a>
+<a class="chip" style="--i:3" href="electrical/cable-laying.html">Cable Laying</a>
+<a class="chip" style="--i:4" href="electrical/termination.html">Termination</a>
+</div>
+<a href="electrical.html" class="btn-outline-dark">View Full Details <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</section>
+<section class="section-padding disc" id="mechanical">
+<div class="container disc-grid">
+<div class="tilt-wrap reveal-left"><div class="tilt" style="background-image:url('image4.png')"></div></div>
+<div class="reveal-right">
+<span class="big-num">03</span>
+<h2>Mechanical</h2>
+<p>Complete mechanical execution from equipment shifting to structural fabrication. We keep machinery aligned, systems running and operations moving without unnecessary interruption.</p>
+<div class="chips">
+<a class="chip" style="--i:0" href="mechanical/equipment-positioning.html">Equipment Positioning</a>
+<a class="chip" style="--i:1" href="mechanical/ms-pipeline-erection.html">MS Pipeline</a>
+<a class="chip" style="--i:2" href="mechanical/platform-fabrication.html">Platform Fabrication</a>
+<a class="chip" style="--i:3" href="mechanical/welding-fabrication.html">Welding</a>
+<a class="chip" style="--i:4" href="mechanical/equipment-shifting.html">Shifting</a>
+</div>
+<a href="mechanical.html" class="btn-outline-dark">View Full Details <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</section>
+<section class="section-padding disc reverse alt" id="container-works">
+<div class="container disc-grid">
+<div class="tilt-wrap reveal-right"><div class="tilt" style="background-image:url('image5.png')"></div></div>
+<div class="reveal-left">
+<span class="big-num">04</span>
+<h2>Container Works</h2>
+<p>Complete container fabrication, modification and erection services — delivering durable, functional container units built to exact site and operational requirements.</p>
+<div class="chips">
+<a class="chip" style="--i:0" href="container-works/fabrication.html">Fabrication</a>
+<a class="chip" style="--i:1" href="container-works/modification.html">Modification</a>
+<a class="chip" style="--i:2" href="container-works/erection-positioning.html">Erection</a>
+<a class="chip" style="--i:3" href="container-works/shifting-relocation.html">Shifting</a>
+</div>
+<a href="container-works.html" class="btn-outline-dark">View Full Details <i class="bi bi-arrow-right"></i></a>
+</div>
+</div>
+</section>
+<!-- 4. MATRIX -->
+<section class="section-padding">
+<div class="container">
+<div class="reveal">
+<span class="section-label">AT A GLANCE</span>
+<h2 class="section-title">Complete Service Capability Matrix</h2>
+<p class="section-sub">Every sub-service across our four disciplines, and the project stages we support for each.</p>
+</div>
+<div class="matrix-wrap">
+<table id="matrix">
+<thead><tr><th>Service</th><th>Installation</th><th>Commissioning</th><th>Maintenance</th><th>Breakdown</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- 5. LIFECYCLE -->
+<section class="section-padding alt">
+<div class="container">
+<div class="reveal">
+<span class="section-label">PROJECT LIFECYCLE</span>
+<h2 class="section-title">Support at Every Stage</h2>
+</div>
+<div class="lifecycle reveal">
+<div class="lc-step"><div class="lc-icon"><i class="bi bi-tools"></i></div><div><h4>Installation</h4><p>Safe, precise site execution.</p></div></div>
+<i class="bi bi-arrow-right lc-arrow"></i>
+<div class="lc-step"><div class="lc-icon"><i class="bi bi-check2-circle"></i></div><div><h4>Commissioning</h4><p>Tested, verified and handed over.</p></div></div>
+<i class="bi bi-arrow-right lc-arrow"></i>
+<div class="lc-step"><div class="lc-icon"><i class="bi bi-gear-wide-connected"></i></div><div><h4>Maintenance</h4><p>Planned upkeep that prevents downtime.</p></div></div>
+<i class="bi bi-arrow-right lc-arrow"></i>
+<div class="lc-step"><div class="lc-icon"><i class="bi bi-lightning-charge"></i></div><div><h4>Breakdown Support</h4><p>Fast response when it matters.</p></div></div>
+</div>
+</div>
+</section>
+<!-- 6. FAQ -->
+<section class="section-padding">
+<div class="container">
+<div class="reveal">
+<span class="section-label">FAQ</span>
+<h2 class="section-title">Frequently Asked Questions</h2>
+</div>
+<div class="faq reveal" id="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">What services does Gee Tech Service offer? <i class="bi bi-plus-lg"></i></button><div class="faq-a"><p>We provide Mechanical, Electrical, Instrumentation and Container Works services, from installation and execution through commissioning, maintenance and breakdown support.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Can you handle a project that spans several disciplines? <i class="bi bi-plus-lg"></i></button><div class="faq-a"><p>Yes. Mechanical, electrical and instrumentation capabilities sit under one provider, so one team can coordinate the work and you avoid juggling multiple contractors.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Do you offer maintenance and breakdown support? <i class="bi bi-plus-lg"></i></button><div class="faq-a"><p>Yes. Beyond new installations, we support ongoing maintenance and respond to breakdowns to keep unplanned downtime to a minimum.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How much experience does your team have? <i class="bi bi-plus-lg"></i></button><div class="faq-a"><p>Gee Tech Service has 25 years of industry experience, built through field execution in demanding industrial environments.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How do I request a quote or discuss a requirement? <i class="bi bi-plus-lg"></i></button><div class="faq-a"><p>Use the contact section or WhatsApp to share your requirement and site details. We will review them, plan manpower, materials and equipment, and get back to you.</p></div></div>
+</div>
+</div>
+</section>
+<!-- 7. CTA -->
+<section class="cta-banner">
+<div class="container">
+<h2>Have a Technical Requirement?</h2>
+<p>Tell us what you need. Our team is ready to discuss your Mechanical, Electrical, Instrumentation or Container requirements.</p>
+<div class="btn-group">
+<a href="index.html#contact" class="btn-primary">Contact Us <i class="bi bi-arrow-right"></i></a>
+<a href="https://wa.me/917603842166" class="btn-outline-light" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+</div>
+</div>
+</section>
+<section class="contact-strip">
+<div class="container">
+<div><h5>CALL US</h5><p>7603842166</p></div>
+<div><h5>EMAIL</h5><p>[EMAIL ADDRESS]</p></div>
+<div><h5>LOCATION</h5><p>[COMPANY ADDRESS]</p></div>
+<div><h5>WORKING HOURS</h5><p>Mon–Sat, 9:00 AM – 6:00 PM</p></div>
+</div>
+</section>
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div><div class="footer-brand"><img src="logo.png" alt="Gee Tech Service logo" onerror="this.style.display='none'"><h4 style="margin:0">GEE TECH SERVICE</h4></div><p style="font-size:.95rem;max-width:280px">Skilled Hands, Solid Results — MEI solutions since 1998.</p></div>
+<div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="clients.html">Clients</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+<div><h4>Services</h4><ul><li><a href="instrumentation.html">Instrumentation</a></li><li><a href="electrical.html">Electrical</a></li><li><a href="mechanical.html">Mechanical</a></li><li><a href="container-works.html">Container Works</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>7603842166</li><li>[EMAIL ADDRESS]</li><li>[COMPANY ADDRESS]</li><li><a href="https://wa.me/917603842166" target="_blank" rel="noopener noreferrer">WhatsApp</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Gee Tech Service. All Rights Reserved.</span><span>Designed for industrial excellence.</span></div>
+</div>
+</footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const navbar=$('#navbar'),bar=$('#scrollProgress'),heroBg=$('#heroBg');
+const BP=992; // mobile-menu breakpoint (matches CSS)
+  const motionOK=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const Observer=window.IntersectionObserver||class{constructor(cb){this.cb=cb}observe(el){this.cb([{target:el,isIntersecting:true}])}unobserve(){} };
+// keep sticky sub-nav directly under the navbar at any size
+const setNavH=()=>document.documentElement.style.setProperty('--nav-h',navbar.offsetHeight+'px');
+setNavH();
+addEventListener('resize',setNavH);
+addEventListener('load',setNavH);
+addEventListener('scroll',()=>{
+navbar.classList.toggle('scrolled',scrollY>60);
+const dh=document.documentElement.scrollHeight-innerHeight;
+bar.style.width=Math.max(0,Math.min(100,dh>0?scrollY/dh*100:0))+'%';
+if(heroBg)heroBg.style.transform='translateY('+scrollY*.12+'px)';
+setNavH();
+},{passive:true});
+// mobile nav
+const ham=$('#hamburger'),links=$('#navLinks'),dd=$('#servicesDropdown'),tog=$('#dropdownToggle');
+const closeMenu=()=>{links.classList.remove('open');ham.classList.remove('active');ham.setAttribute('aria-expanded','false');dd.classList.remove('active')};
+ham.addEventListener('click',()=>{const open=links.classList.toggle('open');ham.classList.toggle('active',open);ham.setAttribute('aria-expanded',String(open));dd.classList.remove('active')});
+tog.addEventListener('click',e=>{if(innerWidth<=BP){e.preventDefault();e.stopPropagation();dd.classList.toggle('active')}});
+document.addEventListener('click',e=>{if(!dd.contains(e.target))dd.classList.remove('active')});
+$$('.nav-links a').forEach(a=>{if(a!==tog)a.addEventListener('click',closeMenu)});
+addEventListener('resize',()=>{if(innerWidth>BP)closeMenu()});
+// reveal + chips + big numbers
+const io=new Observer(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+$$('.reveal,.reveal-left,.reveal-right,.chips,.big-num').forEach(el=>io.observe(el));
+// scroll-spy
+const pills=[...$$('.pill')],secs=pills.map(p=>$(p.getAttribute('href')));
+const setActive=id=>pills.forEach(p=>{
+const on=p.getAttribute('href')==='#'+id;
+p.classList.toggle('active',on);
+if(on&&p.parentElement.scrollWidth>p.parentElement.clientWidth){ // keep active pill visible on phones
+p.parentElement.scrollTo({left:p.offsetLeft-16,behavior:'smooth'});
+}
+});
+const spy=new Observer(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>spy.observe(s));
+pills.forEach(p=>p.addEventListener('click',e=>{
+e.preventDefault();
+const t=$(p.getAttribute('href'));t.scrollIntoView({behavior:'smooth'});setActive(t.id);
+}));
+$$('a[href^="#"]:not(.pill)').forEach(a=>a.addEventListener('click',e=>{
+const t=a.getAttribute('href').length>1&&$(a.getAttribute('href'));
+if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+}));
+// 3D tilt on discipline images (mouse devices only)
+if(motionOK()&&window.matchMedia('(hover:hover)').matches){
+$$('.tilt-wrap').forEach(w=>{
+const t=w.querySelector('.tilt');
+w.addEventListener('mousemove',e=>{
+const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+t.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.03)`;
+t.style.boxShadow=`${-x*30}px ${24-y*20}px 50px rgba(0,0,0,.25)`;
+});
+w.addEventListener('mouseleave',()=>{t.style.transform='';t.style.boxShadow=''});
+});
+}
+// capability matrix (1 = supported: Installation, Commissioning, Maintenance, Breakdown)
+const data=[
+['Instrumentation',[
+['IC Panel Works','1111'],['Calibration Services','0111'],['Cable Tray Installation','1011'],['Panel Wiring','1111'],['Commissioning Work','0100']]],
+['Electrical',[
+['Electrical Panel Work','1111'],['Panel Erection','1011'],['Cable Tray Fabrication & Erection','1011'],['Tray Support & Fixing','1011'],['Cable Traying','1011'],['Cable Laying & Dressing','1011'],['Termination','1111']]],
+['Mechanical',[
+['Equipment Positioning','1011'],['MS Pipeline Erection','1011'],['Compressor 40 TR Cooling','1111'],['Platform Fabrication','1011'],['Painting','1011'],['Welding & Fabrication','1011'],['Equipment Shifting & Erection','1011']]],
+['Container Works',[
+['Container Fabrication','1011'],['Container Modification','1011'],['Container Erection & Positioning','1011'],['Container Shifting & Relocation','1011']]]
+];
+const tb=$('#matrix tbody');
+data.forEach(([g,rows])=>{
+tb.insertAdjacentHTML('beforeend',`<tr class="group"><td colspan="5">${g}</td></tr>`);
+rows.forEach(([n,m])=>tb.insertAdjacentHTML('beforeend',`<tr class="row"><td>${n.replace(/&/g,'&amp;')}</td>${[...m].map(c=>c==='1'?'<td><i class="bi bi-check-lg tick"></i></td>':'<td class="dash">—</td>').join('')}</tr>`));
+});
+const rowObs=new Observer(es=>es.forEach(e=>{
+if(e.isIntersecting){
+const i=[...tb.querySelectorAll('.row')].indexOf(e.target);
+setTimeout(()=>e.target.classList.add('in'),(i%8)*90);
+rowObs.unobserve(e.target);
+}
+}),{threshold:.3});
+tb.querySelectorAll('.row').forEach(r=>rowObs.observe(r));
+// FAQ accordion (recalculate height on resize so text never gets clipped)
+$$('.faq-q').forEach(b=>b.addEventListener('click',()=>{
+const item=b.parentElement,a=item.querySelector('.faq-a'),open=item.classList.contains('open');
+$$('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=0;o.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';b.setAttribute('aria-expanded','true')}
+}));
+addEventListener('resize',()=>{
+const o=$('.faq-item.open .faq-a');if(o)o.style.maxHeight=o.scrollHeight+'px';
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrical Services | Gee Tech Service</title>
+  <meta name="description" content="Gee Tech Service delivers complete electrical execution services — from panel erection to final termination. Safe, reliable electrical infrastructure.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    /* ---------- GLOBAL RESET & VARIABLES ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #D9635F;
+      --primary-dark: #B8433F;
+      --primary-light: #E88984;
+      --dark: #0B1117;
+      --dark-2: #111922;
+      --dark-3: #17212B;
+      --white: #FFFFFF;
+      --off-white: #F5F7F8;
+      --text-dark: #17202A;
+      --text-light: #B6C0C8;
+      --border-dark: rgba(255,255,255,0.10);
+      --border-light: rgba(0,0,0,0.08);
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      --transition-slow: 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section-padding { padding: 90px 0; }
+    .section-label {
+      font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--primary); font-weight: 600; display: inline-block;
+      margin-bottom: 10px; border-left: 3px solid var(--primary); padding-left: 12px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem,5vw,3.2rem);
+      font-weight: 700; line-height: 1.1; margin-bottom: 18px; color: var(--dark);
+    }
+    .section-sub { font-size: 1.1rem; color: #2d3a47; max-width: 640px; margin-bottom: 8px; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-primary {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center;
+      gap: 8px; background: var(--primary); color: var(--white); font-weight: 600;
+      padding: 14px 32px; border: none; border-radius: 4px; font-size: 0.95rem;
+      transition: var(--transition), box-shadow var(--transition);
+      text-decoration: none; cursor: pointer; letter-spacing: 0.3px;
+    }
+    .btn-primary i { transition: transform 0.25s ease; }
+    .btn-primary:hover { background: var(--primary-dark); color: var(--white); box-shadow: 0 10px 26px rgba(217,99,95,0.35); transform: translateY(-2px); }
+    .btn-primary:hover i { transform: translateX(6px); }
+    .btn-outline-light {
+      display: inline-flex; align-items: center; gap: 8px; background: transparent;
+      color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); padding: 12px 28px;
+      border-radius: 4px; font-weight: 500; transition: var(--transition);
+      text-decoration: none; font-size: 0.95rem;
+    }
+    .btn-outline-light:hover { background: var(--white); color: var(--dark); border-color: var(--white); transform: translateY(-2px); }
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; gap: 8px; background: transparent;
+      color: var(--dark); border: 1.5px solid rgba(0,0,0,0.2); padding: 12px 28px;
+      border-radius: 4px; font-weight: 500; transition: var(--transition);
+      text-decoration: none; font-size: 0.95rem;
+    }
+    .btn-outline-dark:hover { background: var(--dark); color: var(--white); border-color: var(--dark); transform: translateY(-2px); }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      padding: 16px 0; transition: all 0.35s ease; background: transparent;
+    }
+    .navbar.scrolled,
+    .navbar.menu-open {
+      background: rgba(11,17,23,0.96); backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.06); padding: 10px 0;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.2);
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+      transition: var(--transition); min-width: 0;
+    }
+    .logo:hover { transform: translateY(-1px); }
+    .logo img { height: 42px; width: auto; display: block; transition: var(--transition); flex-shrink: 0; }
+    .logo:hover img { transform: rotate(-4deg) scale(1.05); }
+    .logo-text-fallback {
+      font-family: var(--font-heading); font-weight: 700; font-size: 1.6rem;
+      color: var(--white); letter-spacing: -0.5px; display: none;
+    }
+    .logo-text-fallback span { color: var(--primary); }
+    .logo-copy { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .logo-copy .brand-name {
+      font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem;
+      color: var(--white); letter-spacing: 0.5px; white-space: nowrap;
+    }
+    .logo-copy .brand-name span { color: var(--primary); }
+    .logo-copy .brand-tagline {
+      font-size: 0.68rem; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.6px; text-transform: uppercase; margin-top: 2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: clamp(20px, 2.6vw, 32px); list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 500;
+      font-size: 0.95rem; transition: var(--transition); position: relative;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--primary); transition: var(--transition);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--white); }
+    .nav-links a.active::after { width: 100%; }
+
+    .dropdown { position: relative; }
+    .dropdown > a { display: flex; align-items: center; gap: 4px; }
+    .dropdown > a i { font-size: 0.7rem; transition: transform 0.3s ease; }
+    .dropdown.active > a i { transform: rotate(180deg); }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 12px); left: 0; min-width: 220px;
+      background: var(--dark-2); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 6px;
+      padding: 10px 0; opacity: 0; visibility: hidden;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5); z-index: 1000; list-style: none;
+    }
+    .dropdown.active .dropdown-menu {
+      opacity: 1; visibility: visible; transform: translateY(0) scale(1);
+    }
+    /* hover-open only on real desktop pointers; touch uses tap (.active) */
+    @media (hover: hover) and (min-width: 993px) {
+      .dropdown:hover .dropdown-menu,
+      .dropdown:focus-within .dropdown-menu {
+        opacity: 1; visibility: visible; transform: translateY(0) scale(1);
+      }
+      .dropdown:hover > a i { transform: rotate(180deg); }
+    }
+    .dropdown-menu li a {
+      display: block; padding: 10px 20px; color: rgba(255,255,255,0.75);
+      font-weight: 400; font-size: 0.9rem; border-left: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .dropdown-menu li a:hover {
+      background: rgba(255,255,255,0.04); color: var(--white);
+      border-left-color: var(--primary); padding-left: 24px;
+    }
+    .dropdown-menu li a::after { display: none; }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .book-appt {
+      position: relative; overflow: hidden; background: var(--primary);
+      color: var(--white); padding: 10px 22px; border-radius: 30px;
+      font-size: 0.82rem; font-weight: 600; text-decoration: none;
+      transition: var(--transition), box-shadow var(--transition);
+      border: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .book-appt:hover {
+      background: var(--primary-dark); color: white;
+      box-shadow: 0 8px 20px rgba(217,99,95,0.35); transform: translateY(-2px);
+    }
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      background: transparent; border: none; cursor: pointer;
+      padding: 10px; margin: -6px -10px -6px 0;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2.5px; background: var(--white);
+      transition: var(--transition); border-radius: 2px;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* ---------- FLOATING ACTIONS (left side) ---------- */
+    .floating-actions-left {
+      position: fixed; left: 20px; bottom: 100px; z-index: 997;
+      display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
+    }
+    .fab-left {
+      display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 50%; color: var(--white);
+      font-size: 1.4rem; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .fab-left .fab-tooltip-left {
+      position: absolute; left: 66px; top: 50%;
+      transform: translateY(-50%) translateX(-8px);
+      background: var(--dark); color: var(--white); padding: 6px 14px;
+      border-radius: 4px; font-size: 0.8rem; font-weight: 500;
+      white-space: nowrap; opacity: 0; pointer-events: none;
+      transition: var(--transition);
+    }
+    .fab-left:hover .fab-tooltip-left {
+      opacity: 1; transform: translateY(-50%) translateX(0);
+    }
+    .fab-whatsapp-left { background: #25D366; }
+    .fab-call-left { background: var(--primary); }
+    .fab-left:hover { transform: scale(1.08) translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
+    /* ---------- HERO ---------- */
+    .page-hero {
+      min-height: 65vh; display: flex; align-items: center; position: relative;
+      background: var(--dark); overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background: url('image-electrical-hero.jpg') center center / cover no-repeat;
+      opacity: 0.7; filter: brightness(0.4) contrast(1.1);
+      will-change: transform; transition: transform 0.2s ease-out;
+      transform: scale(1.04);
+    }
+    .page-hero-bg.anim-ready { transform: scale(1); }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(11,17,23,0.85) 0%, rgba(11,17,23,0.3) 100%);
+    }
+    .page-hero-content {
+      position: relative; z-index: 2; max-width: 820px;
+      padding: 140px 0 60px;
+    }
+    .page-hero-content .eyebrow {
+      font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--primary-light); font-weight: 500; margin-bottom: 16px;
+      display: inline-block; border-left: 3px solid var(--primary); padding-left: 14px;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.1s;
+    }
+    .page-hero-content h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 700; line-height: 1.05; color: var(--white);
+      margin-bottom: 20px; letter-spacing: -1px;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.25s;
+    }
+    .page-hero-content p {
+      font-size: 1.1rem; color: rgba(255,255,255,0.85);
+      max-width: 640px; margin-bottom: 16px; line-height: 1.7;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.4s;
+    }
+    .page-hero-content .hero-cta {
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.55s;
+      display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- SERVICE DETAIL CARDS ---------- */
+    .service-detail-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; margin-top: 44px;
+    }
+    .service-detail-card {
+      background: var(--white); border-radius: 8px; padding: 32px 28px;
+      border: 1px solid rgba(0,0,0,0.04); transition: var(--transition-slow);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-detail-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+    }
+    .service-detail-card:hover::before { transform: scaleX(1); }
+    .service-detail-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,0.06); border-color: var(--primary-light); }
+    .service-detail-card .icon { font-size: 2rem; color: var(--primary); margin-bottom: 12px; display: block; }
+    .service-detail-card h3 {
+      font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 8px;
+    }
+    .service-detail-card p { color: #2d3a47; font-size: 0.95rem; line-height: 1.6; }
+
+    /* ---------- WORKFLOW ---------- */
+    .workflow {
+      display: flex; justify-content: space-between; position: relative;
+      margin-top: 50px; flex-wrap: wrap;
+    }
+    .workflow::before {
+      content: ''; position: absolute; top: 30px; left: 0; right: 0;
+      height: 2px; background: rgba(0,0,0,0.08); z-index: 0;
+    }
+    .workflow::after {
+      content: ''; position: absolute; top: 30px; left: 0;
+      width: 0%; height: 2px; background: var(--primary);
+      transition: width 1.2s ease; z-index: 1;
+    }
+    .workflow.visible::after { width: 100%; }
+    .wf-step {
+      flex: 1; min-width: 100px; text-align: center; position: relative; z-index: 2;
+      padding: 0 6px;
+    }
+    .wf-step .dot {
+      width: 18px; height: 18px; background: var(--primary); border-radius: 50%;
+      margin: 0 auto 12px; border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--primary); transition: var(--transition);
+    }
+    .wf-step:hover .dot { transform: scale(1.2); }
+    .wf-step h5 { font-family: var(--font-heading); font-size: 0.9rem; }
+    .wf-step p { font-size: 0.8rem; color: #2d3a47; }
+
+    /* ---------- CTA BANNER ---------- */
+    .cta-banner {
+      background: url('image-cta-electrical.jpg') center center / cover no-repeat;
+      position: relative; padding: 90px 20px; text-align: center;
+    }
+    .cta-banner-overlay {
+      position: absolute; inset: 0; background: rgba(11,17,23,0.85);
+    }
+    .cta-banner .container { position: relative; z-index: 2; }
+    .cta-banner h2 { font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem); color: var(--white); margin-bottom: 12px; }
+    .cta-banner p { color: rgba(255,255,255,0.7); max-width: 560px; margin: 0 auto 32px; font-size: 1.05rem; }
+    .cta-banner .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      padding: 60px 0 30px; border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px;
+    }
+    .footer .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .footer .footer-brand img { height: 32px; width: auto; }
+    .footer h4 { color: var(--white); font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 16px; }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 8px; }
+    .footer ul a { color: rgba(255,255,255,0.5); text-decoration: none; transition: var(--transition); font-size: 0.95rem; }
+    .footer ul a:hover { color: var(--white); padding-left: 4px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .service-detail-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .workflow { flex-direction: column; gap: 24px; }
+      .workflow::before, .workflow::after { display: none; }
+      .wf-step { text-align: left; display: flex; align-items: center; gap: 16px; border-left: 2px solid var(--primary); padding-left: 16px; }
+      .wf-step .dot { margin: 0; flex-shrink: 0; }
+    }
+
+    /* nav collapses to hamburger (phones + tablets) */
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none; flex-direction: column; align-items: stretch;
+        background: var(--dark-2); padding: 24px 24px;
+        position: absolute; top: 100%; left: 0; right: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.05); gap: 18px;
+        border-radius: 0 0 8px 8px;
+        max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px);
+        overflow-y: auto; box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links > li > a { padding: 4px 0; display: inline-block; }
+      .nav-links > li.dropdown > a { display: flex; justify-content: space-between; max-width: 100%; }
+      .nav-links a::after { display: none; }
+      .hamburger { display: flex; }
+      .dropdown-menu {
+        position: static; background: transparent; backdrop-filter: none;
+        border: none; box-shadow: none; padding: 4px 0 0 16px; margin-top: 12px;
+        opacity: 1; visibility: visible; transform: none; transition: none;
+        display: none; border-left: 2px solid rgba(255,255,255,0.1); border-radius: 0;
+      }
+      .dropdown.active .dropdown-menu { display: block; }
+      .dropdown-menu li a { padding: 12px 16px; }
+      .dropdown-menu li a:hover { padding-left: 20px; }
+    }
+
+    @media (max-width: 768px) {
+      .logo-copy .brand-tagline { display: none; }
+      .book-appt span.label-full { display: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .floating-actions-left { left: 12px; bottom: 80px; }
+      .fab-left { width: 44px; height: 44px; font-size: 1.1rem; }
+      .fab-left .fab-tooltip-left { display: none; }
+      .page-hero-content { padding: 120px 0 40px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .section-padding { padding: 60px 0; }
+    }
+
+    /* ---------- REVEAL ANIMATIONS ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+    .stagger-children>* { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .stagger-children.visible>*:nth-child(1) { transition-delay: 0.05s; }
+    .stagger-children.visible>*:nth-child(2) { transition-delay: 0.12s; }
+    .stagger-children.visible>*:nth-child(3) { transition-delay: 0.19s; }
+    .stagger-children.visible>*:nth-child(4) { transition-delay: 0.26s; }
+    .stagger-children.visible>*:nth-child(5) { transition-delay: 0.33s; }
+    .stagger-children.visible>*:nth-child(6) { transition-delay: 0.4s; }
+    .stagger-children.visible>* { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children>*,
+      .page-hero-content .eyebrow, .page-hero-content h1, .page-hero-content p, .page-hero-content .hero-cta {
+        opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important;
+      }
+      .page-hero-bg { transform: scale(1) !important; }
+      .workflow::after { transition: none; }
+    }
+
+    /* ---------- ELECTRICAL PAGE ENHANCEMENTS ---------- */
+    .hero-bolt { display:inline-block; margin-right:8px; color:#ffd18a; animation:boltFlicker 2.4s steps(1,end) infinite; filter:drop-shadow(0 0 9px rgba(255,190,100,.8)); }
+    @keyframes boltFlicker { 0%,18%,21%,48%,52%,100%{opacity:1} 19%,50%{opacity:.25} 20%,51%{opacity:.7} 72%{opacity:.85} }
+    .overview-grid,.quality-layout,.faq-layout { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .scope-panel { background:var(--dark); color:white; border-radius:10px; padding:34px; box-shadow:0 20px 50px rgba(11,17,23,.12); }
+    .scope-kicker,.tray-number,.power-flow-heading,.safety-kicker { font-size:.72rem; letter-spacing:2.2px; font-weight:700; color:var(--primary); text-transform:uppercase; }
+    .scope-list { list-style:none; margin-top:20px; display:grid; gap:14px; }
+    .scope-list li { display:flex; gap:12px; color:rgba(255,255,255,.82); font-size:.95rem; }
+    .scope-list i { color:var(--primary-light); font-size:1.1rem; }
+    .electrical-service-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .electrical-service-grid .service-detail-card { min-width:0; padding:28px 24px; }
+    .electrical-service-grid .service-detail-card:last-child { grid-column:auto!important; max-width:none!important; margin:0!important; }
+    .electrical-service-grid .service-detail-card::after { content:""; position:absolute; inset:-2px; z-index:-1; border-radius:10px; background:conic-gradient(from var(--card-angle,0deg),transparent 0 65%,var(--primary) 76%,#ffc0a9 84%,transparent 94%); opacity:0; transition:opacity .3s ease; animation:cardSpin 4s linear infinite; }
+    .electrical-service-grid .service-detail-card:hover::after { opacity:1; }
+    @property --card-angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
+    @keyframes cardSpin { to { --card-angle:360deg; } }
+    .tray-types-section { background:var(--off-white); }
+    .tray-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:42px; }
+    .tray-card { background:white; border:1px solid var(--border-light); border-radius:10px; padding:26px; transition:var(--transition); overflow:hidden; }
+    .tray-card:hover { transform:translateY(-6px); box-shadow:0 18px 38px rgba(11,17,23,.08); }
+    .tray-drawing { background:#f7f8f9; border-radius:8px; margin-bottom:22px; padding:12px; }
+    .tray-drawing svg { width:100%; height:auto; overflow:visible; }
+    .tray-outline { fill:none; stroke:var(--dark-2); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+    .tray-detail,.tray-rungs { fill:none; stroke:var(--primary); stroke-width:4; stroke-linecap:round; }
+    .tray-holes circle { fill:var(--primary); opacity:.8; }
+    .tray-dimension { fill:none; stroke:#aeb8bf; stroke-width:1.5; }
+    .draw-path { stroke-dasharray:520; stroke-dashoffset:520; }
+    .tray-card.visible .draw-path,.tray-card.in-view .draw-path { animation:drawTray 1.6s ease forwards; }
+    .tray-card.visible .tray-rungs,.tray-card.visible .tray-detail { animation:fadeDetail .8s ease .5s both; }
+    @keyframes drawTray { to { stroke-dashoffset:0; } }
+    @keyframes fadeDetail { from { opacity:0; } to { opacity:1; } }
+    .tray-card h3 { font:700 1.35rem var(--font-heading); margin:8px 0; color:var(--dark); }
+    .tray-card p { color:#52606b; font-size:.93rem; }
+    .sequence-section { background:#fff; }
+    .sequence-list { position:relative; max-width:850px; margin:46px auto 0; }
+    .sequence-list::before { content:""; position:absolute; left:43px; top:20px; bottom:20px; width:2px; background:#e5e8eb; }
+    .sequence-item { display:grid; grid-template-columns:42px 56px 1fr; gap:20px; align-items:start; padding:0 0 30px; position:relative; opacity:0; transform:translateY(18px); transition:opacity .6s ease,transform .6s ease; }
+    .sequence-list.visible .sequence-item { opacity:1; transform:none; }
+    .sequence-list.visible .sequence-item:nth-child(1){transition-delay:.04s}.sequence-list.visible .sequence-item:nth-child(2){transition-delay:.1s}.sequence-list.visible .sequence-item:nth-child(3){transition-delay:.16s}.sequence-list.visible .sequence-item:nth-child(4){transition-delay:.22s}.sequence-list.visible .sequence-item:nth-child(5){transition-delay:.28s}.sequence-list.visible .sequence-item:nth-child(6){transition-delay:.34s}.sequence-list.visible .sequence-item:nth-child(7){transition-delay:.4s}.sequence-list.visible .sequence-item:nth-child(8){transition-delay:.46s}
+    .sequence-index { color:#9aa4ad; font:600 .78rem var(--font-heading); padding-top:14px; }
+    .sequence-node { width:48px; height:48px; border-radius:50%; background:#fff; border:1px solid #f0c2bf; color:var(--primary); display:grid; place-items:center; z-index:1; box-shadow:0 0 0 6px white; font-size:1.15rem; }
+    .sequence-item h3 { font:700 1.1rem var(--font-heading); color:var(--dark); margin:4px 0 5px; }
+    .sequence-item p { color:#63717c; font-size:.92rem; }
+    .quality-section { background:var(--off-white); }
+    .quality-checklist { background:white; border-radius:10px; padding:14px 30px; }
+    .quality-check { display:flex; gap:16px; padding:19px 0; border-bottom:1px solid #edf0f2; }
+    .quality-check:last-child { border:0; }
+    .quality-check>span { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:#fff0ef; color:var(--primary); flex-shrink:0; }
+    .quality-check h3 { font:600 1rem var(--font-heading); margin-bottom:3px; color:var(--dark); }
+    .quality-check p { font-size:.88rem; color:#66727c; }
+    .power-flow-section { background:var(--dark); }
+    .power-flow-section .section-title { color:white; }
+    .power-flow-section .section-sub { color:rgba(255,255,255,.65); }
+    .power-flow-card { margin-top:38px; padding:28px; border:1px solid rgba(255,255,255,.1); border-radius:12px; background:linear-gradient(145deg,#15212c,#0d151d); overflow:hidden; }
+    .power-flow-heading { display:flex; justify-content:space-between; gap:20px; color:rgba(255,255,255,.55); }
+    .live-indicator { color:#a9c8b5; letter-spacing:1px; }
+    .live-indicator i { display:inline-block; width:7px; height:7px; border-radius:50%; background:#80d6a4; margin-right:7px; box-shadow:0 0 10px #80d6a4; }
+    .power-flow-svg { display:block; width:100%; margin:18px auto 0; overflow:visible; }
+    .flow-base { fill:none; stroke:rgba(255,255,255,.22); stroke-width:4; }
+    .flow-pulse { fill:none; stroke:#ff8b7f; stroke-width:4; stroke-linecap:round; stroke-dasharray:12 22; filter:drop-shadow(0 0 5px #ff746b); animation:currentFlow 1.3s linear infinite; }
+    @keyframes currentFlow { to { stroke-dashoffset:-68; } }
+    .flow-node rect { fill:#1c2a36; stroke:rgba(255,255,255,.2); stroke-width:1.5; }
+    .flow-node text { fill:#e7edf1; font:600 13px var(--font-heading); text-anchor:middle; letter-spacing:1.5px; }
+    .flow-bolt { fill:#ffb86b; filter:drop-shadow(0 0 5px rgba(255,184,107,.7)); }
+    .flow-icon { fill:none; stroke:#f18a80; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+    .flow-note { color:rgba(255,255,255,.45); text-align:center; font-size:.78rem; margin-top:5px; }
+    .safety-strip { background:#111c25; color:white; padding:34px 0 20px; }
+    .safety-content { display:grid; grid-template-columns:64px 1fr auto; gap:24px; align-items:center; }
+    .safety-icon { width:58px; height:58px; border-radius:12px; display:grid; place-items:center; background:rgba(217,99,95,.14); color:#f18a80; font-size:1.8rem; }
+    .safety-strip h2 { font:700 1.45rem var(--font-heading); margin:4px 0; }
+    .safety-strip p { color:rgba(255,255,255,.62); font-size:.9rem; max-width:720px; }
+    .safety-tags { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+    .safety-tags span { border:1px solid rgba(255,255,255,.18); padding:7px 11px; border-radius:30px; font-size:.75rem; color:rgba(255,255,255,.8); }
+    .safety-disclaimer { font-size:.72rem!important; color:rgba(255,255,255,.38)!important; margin-top:18px; }
+    .faq-section { background:white; }
+    .faq-list details { border-bottom:1px solid #e8ecef; padding:18px 0; }
+    .faq-list summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:18px; font:600 1rem var(--font-heading); color:var(--dark); }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary i { color:var(--primary); transition:transform .25s ease; }
+    .faq-list details[open] summary i { transform:rotate(45deg); }
+    .faq-list details p { color:#63717c; font-size:.92rem; padding:12px 30px 0 0; }
+    @media(max-width:1024px) {
+      .electrical-service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .overview-grid,.quality-layout,.faq-layout { gap:35px; }
+      .tray-grid { gap:16px; }
+      .safety-content { grid-template-columns:58px 1fr; }
+      .safety-tags { grid-column:2; justify-content:flex-start; }
+    }
+    @media(max-width:768px) {
+      .overview-grid,.quality-layout,.faq-layout { grid-template-columns:1fr; gap:28px; }
+      .electrical-service-grid,.tray-grid { grid-template-columns:1fr; }
+      .sequence-item { grid-template-columns:30px 46px 1fr; gap:12px; }
+      .sequence-list::before { left:35px; }
+      .sequence-node { width:42px; height:42px; }
+      .power-flow-card { padding:18px 12px; }
+      .power-flow-heading { font-size:.62rem; }
+      .power-flow-svg { min-width:650px; width:650px; max-width:none; }
+      .power-flow-card { overflow-x:auto; }
+      .safety-content { grid-template-columns:48px 1fr; gap:14px; }
+      .safety-icon { width:46px; height:46px; font-size:1.4rem; }
+      .safety-strip h2 { font-size:1.2rem; }
+      .safety-tags { grid-column:1/-1; }
+      .contact-strip .container { grid-template-columns:1fr 1fr!important; }
+    }
+    @media(max-width:480px) {
+      .scope-panel { padding:25px 21px; }
+      .sequence-item { grid-template-columns:24px 40px 1fr; gap:10px; }
+      .sequence-list::before { left:29px; }
+      .sequence-node { width:38px; height:38px; }
+      .sequence-item h3 { font-size:1rem; }
+      .sequence-item p { font-size:.84rem; }
+      .contact-strip .container { grid-template-columns:1fr!important; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-bolt,.flow-pulse,.electrical-service-grid .service-detail-card::after { animation:none!important; }
+      .draw-path { stroke-dashoffset:0!important; }
+      .sequence-item { opacity:1!important; transform:none!important; transition:none!important; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- ========== SCROLL PROGRESS ========== -->
+  <div class="scroll-progress" id="scrollProgress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--primary),var(--primary-light));z-index:1100;transition:width 0.1s ease-out;"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Gee Tech Service logo" id="logoImg" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-block';">
+        <span class="logo-text-fallback" id="logoFallback">GEE <span>TECH</span></span>
+        <span class="logo-copy">
+          <span class="brand-name">GEE <span>TECH</span> SERVICE</span>
+          <span class="brand-tagline">Skilled Hands, Solid Results</span>
+        </span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown" id="servicesDropdown">
+          <a href="services.html" id="dropdownToggle" class="active" aria-haspopup="true" aria-expanded="false">Services <i class="bi bi-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="instrumentation.html">Instrumentation</a></li>
+            <li><a href="electrical.html" class="active">Electrical</a></li>
+            <li><a href="mechanical.html">Mechanical</a></li>
+            <li><a href="container-works.html">Container Works</a></li>
+          </ul>
+        </li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://www.typeform.com/try/landingpage?&tf_campaign=T2-Generic-LandingPage-English-Desktop_419251130&tf_source=bing&tf_medium=paid&tf_content=1319416328139398_&tf_term=website%20template&tf_dv=c&tf_matchtype=p&tf_adposition=&tf_location=148859" target="_blank" rel="noopener" class="book-appt">
+          <i class="bi bi-calendar-check"></i><span class="label-full">Book Appointment</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== FLOATING ACTIONS (LEFT) ========== -->
+  <div class="floating-actions-left">
+    <a href="#" class="fab-left fab-call-left" aria-label="Call">
+      <i class="bi bi-telephone-fill"></i>
+      <span class="fab-tooltip-left">Call Now</span>
+    </a>
+    <a href="#" class="fab-left fab-whatsapp-left" aria-label="WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+      <span class="fab-tooltip-left">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="page-hero">
+    <div class="page-hero-bg" id="heroBg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+      <span class="eyebrow"><i class="bi bi-lightning-charge-fill hero-bolt"></i> ELECTRICAL SERVICES</span>
+      <h1>Electrical Services.</h1>
+      <p>Complete electrical execution services — from panel erection to final termination. Every connection safe, every cable properly routed, every system built to perform without failure.</p>
+      <div class="hero-cta">
+        <a href="#services" class="btn-primary">Explore Our Services <i class="bi bi-arrow-down"></i></a>
+        <a href="index.html#contact" class="btn-outline-light">Discuss Your Requirement</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OVERVIEW ========== -->
+  <section class="section-padding overview-section">
+    <div class="container overview-grid">
+      <div class="reveal">
+        <span class="section-label">OVERVIEW</span>
+        <h2 class="section-title">Electrical Work, Planned Down to the Last Connection.</h2>
+        <p class="section-sub">Electrical installation depends on accurate routing, secure supports and disciplined termination. Gee Tech Service supports industrial electrical execution from panel work and tray installation through cable laying, dressing and final termination.</p>
+      </div>
+      <div class="scope-panel reveal-right">
+        <span class="scope-kicker">SCOPE AT A GLANCE</span>
+        <ul class="scope-list">
+          <li><i class="bi bi-check2"></i> Electrical panel work and erection</li>
+          <li><i class="bi bi-check2"></i> Cable tray fabrication and installation</li>
+          <li><i class="bi bi-check2"></i> Tray supports, fixing and routing</li>
+          <li><i class="bi bi-check2"></i> Cable laying, dressing and tagging</li>
+          <li><i class="bi bi-check2"></i> Cable termination and testing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICE DETAILS ========== -->
+  <section class="section-padding" style="background:var(--off-white);" id="services">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">WHAT WE DO</span>
+        <h2 class="section-title">Electrical Execution Capabilities</h2>
+        <p class="section-sub">Seven connected work scopes that help build an organized, dependable electrical installation.</p>
+      </div>
+      <div class="service-detail-grid electrical-service-grid stagger-children">
+        <div class="service-detail-card">
+          <span class="icon"><i class="bi bi-hdd-stack"></i></span>
+          <h3>Electrical Panel Work</h3>
+          <p>A well-built panel is the backbone of any electrical system. We handle assembly, installation, and internal wiring of electrical panels with precision — ensuring safe, compliant, and long-lasting performance.</p>
+        </div>
+        <div class="service-detail-card">
+          <span class="icon"><i class="bi bi-grid"></i></span>
+          <h3>Panel Erection</h3>
+          <p>From placement to alignment, we erect electrical panels as per approved layout and GA drawings — ensuring proper foundation, leveling, and secure fixing for safe, stable operation.</p>
+        </div>
+        <div class="service-detail-card">
+          <span class="icon"><i class="bi bi-grid-3x3-gap"></i></span>
+          <h3>Cable Tray Fabrication &amp; Erection</h3>
+          <p>We fabricate and erect cable trays to your exact site requirements — GI, perforated, or ladder type — built strong and positioned precisely to support your entire cable network.</p>
+        </div>
+        <div class="service-detail-card">
+          <span class="icon"><i class="bi bi-bricks"></i></span>
+          <h3>Tray Support &amp; Fixing</h3>
+          <p>Every tray needs a solid foundation. We design and install sturdy support structures, ensuring trays are securely fixed, properly spaced, and built to handle long-term load without sagging or damage.</p>
+        </div>
+        <div class="service-detail-card">
+          <span class="icon"><i class="bi bi-diagram-3"></i></span>
+          <h3>Cable Traying</h3>
+          <p>We plan and execute cable tray routes with care — keeping power and control cables organized, segregated, and protected throughout their path across your facility.</p>
+        </div>
+        <div class="service-detail-card">
+          <span class="icon"><i class="bi bi-arrow-left-right"></i></span>
+          <h3>Cable Laying &amp; Dressing</h3>
+          <p>Neat cable work isn't just visual — it's functional. Our team lays and dresses cables with proper bending radius, spacing, and support, minimizing wear and maximizing system life.</p>
+        </div>
+        <div class="service-detail-card" style="grid-column: 1 / -1; max-width: 640px; margin: 0 auto;">
+          <span class="icon"><i class="bi bi-plug"></i></span>
+          <h3>Termination</h3>
+          <p>Every connection matters. We carry out precise cable termination at panels, junction boxes, and equipment ends — following approved schedules and ensuring tight, safe, and tested connections every time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CABLE TRAY TYPES ========== -->
+  <section class="section-padding tray-types-section">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">CABLE MANAGEMENT</span>
+        <h2 class="section-title">Cable Tray Types</h2>
+        <p class="section-sub">Tray selection depends on cable type, support requirements and the installation environment. The illustrations below are simplified cross-sections.</p>
+      </div>
+      <div class="tray-grid stagger-children">
+        <article class="tray-card">
+          <div class="tray-drawing">
+            <svg viewBox="0 0 280 120" role="img" aria-label="GI cable tray cross-section">
+              <path class="tray-outline draw-path" d="M48 34 V88 H232 V34" />
+              <path class="tray-detail" d="M48 34 H232" />
+              <path class="tray-dimension" d="M48 99 H232 M48 95 V103 M232 95 V103" />
+            </svg>
+          </div>
+          <span class="tray-number">01 / GALVANISED</span>
+          <h3>GI Tray</h3>
+          <p>A galvanised steel tray option for supporting and routing cable runs in suitable industrial and utility areas.</p>
+        </article>
+        <article class="tray-card">
+          <div class="tray-drawing">
+            <svg viewBox="0 0 280 120" role="img" aria-label="Perforated cable tray cross-section">
+              <path class="tray-outline draw-path" d="M48 34 V88 H232 V34" />
+              <path class="tray-detail" d="M48 34 H232" />
+              <g class="tray-holes">
+                <circle cx="78" cy="72" r="4"/><circle cx="108" cy="72" r="4"/>
+                <circle cx="138" cy="72" r="4"/><circle cx="168" cy="72" r="4"/>
+                <circle cx="198" cy="72" r="4"/>
+              </g>
+              <path class="tray-dimension" d="M48 99 H232 M48 95 V103 M232 95 V103" />
+            </svg>
+          </div>
+          <span class="tray-number">02 / VENTILATED</span>
+          <h3>Perforated Tray</h3>
+          <p>A perforated base provides ventilation and distributed support for compatible cable installations.</p>
+        </article>
+        <article class="tray-card">
+          <div class="tray-drawing">
+            <svg viewBox="0 0 280 120" role="img" aria-label="Ladder cable tray cross-section">
+              <path class="tray-outline draw-path" d="M48 34 V88 H232 V34" />
+              <path class="tray-detail" d="M48 34 H232 M48 88 V34 M232 88 V34" />
+              <path class="tray-rungs" d="M76 37 V85 M108 37 V85 M140 37 V85 M172 37 V85 M204 37 V85" />
+              <path class="tray-dimension" d="M48 99 H232 M48 95 V103 M232 95 V103" />
+            </svg>
+          </div>
+          <span class="tray-number">03 / OPEN STRUCTURE</span>
+          <h3>Ladder Tray</h3>
+          <p>An open ladder-style arrangement commonly used where cable support, access and ventilation are important.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INSTALLATION SEQUENCE ========== -->
+  <section class="section-padding sequence-section">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">INSTALLATION SEQUENCE</span>
+        <h2 class="section-title">From Layout to Live-Ready Installation.</h2>
+        <p class="section-sub">A clear sequence keeps each stage coordinated with the approved drawings and site requirements.</p>
+      </div>
+      <div class="sequence-list" id="sequenceList">
+        <div class="sequence-item"><span class="sequence-index">01</span><span class="sequence-node"><i class="bi bi-rulers"></i></span><div><h3>Layout &amp; Marking</h3><p>Review approved routes and mark the intended tray and support locations.</p></div></div>
+        <div class="sequence-item"><span class="sequence-index">02</span><span class="sequence-node"><i class="bi bi-tools"></i></span><div><h3>Tray Fabrication</h3><p>Prepare tray sections and fittings to suit the approved route and site dimensions.</p></div></div>
+        <div class="sequence-item"><span class="sequence-index">03</span><span class="sequence-node"><i class="bi bi-bricks"></i></span><div><h3>Support Fixing</h3><p>Install supports at the specified locations and check alignment and secure fixing.</p></div></div>
+        <div class="sequence-item"><span class="sequence-index">04</span><span class="sequence-node"><i class="bi bi-diagram-3"></i></span><div><h3>Tray Erection</h3><p>Position and connect tray sections, bends and fittings along the planned route.</p></div></div>
+        <div class="sequence-item"><span class="sequence-index">05</span><span class="sequence-node"><i class="bi bi-arrow-down-up"></i></span><div><h3>Cable Laying</h3><p>Pull and lay cables according to the applicable cable schedule and routing plan.</p></div></div>
+        <div class="sequence-item"><span class="sequence-index">06</span><span class="sequence-node"><i class="bi bi-list-check"></i></span><div><h3>Dressing &amp; Tagging</h3><p>Arrange, secure and identify cables for a neat and traceable installation.</p></div></div>
+        <div class="sequence-item"><span class="sequence-index">07</span><span class="sequence-node"><i class="bi bi-plug"></i></span><div><h3>Termination</h3><p>Complete cable ends at panels and equipment in line with approved termination details.</p></div></div>
+        <div class="sequence-item"><span class="sequence-index">08</span><span class="sequence-node"><i class="bi bi-clipboard2-check"></i></span><div><h3>Testing</h3><p>Carry out the required inspections and tests before handover, as per project procedures.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUALITY CHECKPOINTS ========== -->
+  <section class="section-padding quality-section">
+    <div class="container quality-layout">
+      <div class="reveal">
+        <span class="section-label">QUALITY CONTROL</span>
+        <h2 class="section-title">Details That Make the Difference.</h2>
+        <p class="section-sub">Electrical installation quality is built through consistent checks at every stage — not just at final handover.</p>
+      </div>
+      <div class="quality-checklist reveal-right">
+        <div class="quality-check"><span><i class="bi bi-check-lg"></i></span><div><h3>Correct Bending Radius</h3><p>Maintain the cable manufacturer's and project-specified minimum bend radius.</p></div></div>
+        <div class="quality-check"><span><i class="bi bi-check-lg"></i></span><div><h3>Cable Segregation</h3><p>Keep power and control cables segregated as required by approved drawings and standards.</p></div></div>
+        <div class="quality-check"><span><i class="bi bi-check-lg"></i></span><div><h3>Secure Terminations</h3><p>Check glands, lugs and connections; complete specified termination tests and inspections.</p></div></div>
+        <div class="quality-check"><span><i class="bi bi-check-lg"></i></span><div><h3>Earthing &amp; Tagging</h3><p>Verify required bonding and earthing continuity, with cable and equipment identification in place.</p></div></div>
+        <div class="quality-check"><span><i class="bi bi-check-lg"></i></span><div><h3>Approved Schedules</h3><p>Carry out installation against current approved drawings, cable schedules and method statements.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== POWER FLOW ANIMATION ========== -->
+  <section class="power-flow-section section-padding">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">SYSTEM OVERVIEW</span>
+        <h2 class="section-title">Power Flow, Clearly Connected.</h2>
+        <p class="section-sub">A simplified single-line-style illustration showing how the main elements connect across an electrical installation.</p>
+      </div>
+      <div class="power-flow-card reveal-scale">
+        <div class="power-flow-heading"><span>ILLUSTRATIVE POWER DISTRIBUTION</span><span class="live-indicator"><i></i> CONNECTION PATH</span></div>
+        <svg class="power-flow-svg" viewBox="0 0 1000 250" role="img" aria-label="Illustrative flow from source to panel, cable tray and equipment">
+          <path class="flow-base" d="M145 112 H855" />
+          <path class="flow-pulse" d="M145 112 H855" />
+          <g class="flow-node" transform="translate(75 55)">
+            <rect x="0" y="0" width="140" height="114" rx="12"/>
+            <path d="M70 22 L54 58 H72 L62 88 L91 48 H73 L84 22 Z" class="flow-bolt"/>
+            <text x="70" y="139">SOURCE</text>
+          </g>
+          <g class="flow-node" transform="translate(305 55)">
+            <rect x="0" y="0" width="140" height="114" rx="12"/>
+            <path d="M43 34 H97 V83 H43 Z M54 46 H86 M54 57 H86 M54 68 H86" class="flow-icon"/>
+            <text x="70" y="139">PANEL</text>
+          </g>
+          <g class="flow-node" transform="translate(555 55)">
+            <rect x="0" y="0" width="140" height="114" rx="12"/>
+            <path d="M38 48 H102 M38 62 H102 M46 39 V71 M62 39 V71 M78 39 V71 M94 39 V71" class="flow-icon"/>
+            <text x="70" y="139">CABLE TRAY</text>
+          </g>
+          <g class="flow-node" transform="translate(785 55)">
+            <rect x="0" y="0" width="140" height="114" rx="12"/>
+            <circle cx="70" cy="55" r="25" class="flow-icon"/>
+            <path d="M70 30 V80 M45 55 H95" class="flow-icon"/>
+            <text x="70" y="139">EQUIPMENT</text>
+          </g>
+        </svg>
+        <p class="flow-note">Conceptual illustration only. Actual electrical design, protection and connections must follow approved project drawings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SAFETY STRIP ========== -->
+  <section class="safety-strip">
+    <div class="container safety-content">
+      <div class="safety-icon"><i class="bi bi-shield-check"></i></div>
+      <div><span class="safety-kicker">SAFETY COMES FIRST</span><h2>Work Safely. Follow Site Procedures.</h2><p>Electrical work should be carried out under the applicable isolation and permit-to-work procedures, with task-appropriate PPE and site authorization.</p></div>
+      <div class="safety-tags"><span>Isolation</span><span>Permit-to-Work</span><span>PPE</span></div>
+    </div>
+    <div class="container"><p class="safety-disclaimer">Confirm these points against Gee Tech Service's actual site safety practices before publishing them as company commitments.</p></div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section-padding faq-section">
+    <div class="container faq-layout">
+      <div class="reveal"><span class="section-label">COMMON QUESTIONS</span><h2 class="section-title">Electrical Services FAQ</h2><p class="section-sub">A few quick answers about the electrical work scopes presented on this page.</p></div>
+      <div class="faq-list reveal-right">
+        <details><summary>What electrical services do you cover?<i class="bi bi-plus-lg"></i></summary><p>The listed scope includes panel work and erection, cable tray fabrication and erection, tray supports and fixing, cable traying, cable laying and dressing, and termination.</p></details>
+        <details><summary>What types of cable trays are included?<i class="bi bi-plus-lg"></i></summary><p>The page covers GI, perforated and ladder-type cable trays. Final selection depends on project specifications and site requirements.</p></details>
+        <details><summary>Do you handle cable laying and termination?<i class="bi bi-plus-lg"></i></summary><p>Yes. Cable laying, dressing, tagging and termination are included in the service scope described here, subject to approved schedules and project requirements.</p></details>
+        <details><summary>How do you approach quality checks?<i class="bi bi-plus-lg"></i></summary><p>Checks may include cable bend radius, segregation, termination quality, earthing, tagging and compliance with approved drawings and schedules.</p></details>
+        <details><summary>Can you work to our project drawings and schedule?<i class="bi bi-plus-lg"></i></summary><p>Electrical execution should be coordinated against the current approved drawings, cable schedules and site instructions supplied for the project.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US ========== -->
+  <section class="section-padding" style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">WHY GEE TECH</span>
+        <h2 class="section-title">Why Choose Our Electrical Services</h2>
+        <p class="section-sub">25 years of field experience combined with technical precision and reliability.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px;" class="stagger-children">
+        <div style="background:var(--white);padding:28px 22px;border-radius:8px;border:1px solid rgba(0,0,0,0.04);text-align:center;transition:var(--transition-slow);">
+          <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--primary);">Safety</div>
+          <h4 style="font-family:var(--font-heading);margin:4px 0;">First Priority</h4>
+          <p style="color:#2d3a47;font-size:0.9rem;">Every connection and installation is built with safety at the core.</p>
+        </div>
+        <div style="background:var(--white);padding:28px 22px;border-radius:8px;border:1px solid rgba(0,0,0,0.04);text-align:center;transition:var(--transition-slow);">
+          <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--primary);">Quality</div>
+          <h4 style="font-family:var(--font-heading);margin:4px 0;">Built to Last</h4>
+          <p style="color:#2d3a47;font-size:0.9rem;">Precision workmanship that ensures long-term reliability.</p>
+        </div>
+        <div style="background:var(--white);padding:28px 22px;border-radius:8px;border:1px solid rgba(0,0,0,0.04);text-align:center;transition:var(--transition-slow);">
+          <div style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--primary);">Complete</div>
+          <h4 style="font-family:var(--font-heading);margin:4px 0;">End-to-End</h4>
+          <p style="color:#2d3a47;font-size:0.9rem;">From panel erection to final termination and testing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <section class="cta-banner">
+    <div class="cta-banner-overlay"></div>
+    <div class="container">
+      <h2>Need Electrical Support?</h2>
+      <p>Discuss your electrical, panel, or cable installation requirements with our team.</p>
+      <div class="btn-group">
+        <a href="index.html#contact" class="btn-primary">Contact Us <i class="bi bi-arrow-right"></i></a>
+        <a href="index.html#contact" class="btn-outline-light">Discuss on WhatsApp <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT STRIP ========== -->
+  <section class="contact-strip" style="background:var(--dark-2);padding:40px 0;border-top:1px solid rgba(255,255,255,0.05);">
+    <div class="container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;">
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">CALL US</h5><p style="color:rgba(255,255,255,0.5);">[PHONE NUMBER]</p></div>
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">EMAIL</h5><p style="color:rgba(255,255,255,0.5);">[EMAIL ADDRESS]</p></div>
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">LOCATION</h5><p style="color:rgba(255,255,255,0.5);">[COMPANY ADDRESS]</p></div>
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">WORKING HOURS</h5><p style="color:rgba(255,255,255,0.5);">Mon–Sat, 9:00 AM – 6:00 PM</p></div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="logo.png" alt="Gee Tech Service logo" onerror="this.style.display='none';"><h4 style="margin-bottom:0;">GEE TECH SERVICE</h4></div>
+          <p style="font-size:0.95rem;max-width:280px;">Skilled Hands, Solid Results — MEI solutions since 1998.</p>
+        </div>
+        <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="clients.html">Clients</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        <div><h4>Services</h4><ul><li><a href="instrumentation.html">Instrumentation</a></li><li><a href="electrical.html">Electrical</a></li><li><a href="mechanical.html">Mechanical</a></li><li><a href="container-works.html">Container Works</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>[PHONE NUMBER]</li><li>[EMAIL ADDRESS]</li><li>[COMPANY ADDRESS]</li><li><a href="#">WhatsApp</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Gee Tech Service. All Rights Reserved.</span><span>Designed for industrial excellence.</span></div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    (function() {
+      // navbar scroll
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+      // scroll progress
+      const scrollProgress = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', () => {
+        const st = window.scrollY, dh = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+      });
+
+      // hero parallax & scale
+      const heroBg = document.getElementById('heroBg');
+      window.addEventListener('scroll', () => {
+        if (heroBg) heroBg.style.transform = 'translateY(' + (window.scrollY * 0.12) + 'px) scale(1)';
+      });
+      setTimeout(() => { if (heroBg) heroBg.classList.add('anim-ready'); }, 300);
+
+      // ---------- mobile menu + Services dropdown ----------
+      const hamburger = document.getElementById('hamburger'),
+            navLinks = document.getElementById('navLinks'),
+            dropdown = document.getElementById('servicesDropdown'),
+            dropdownToggle = document.getElementById('dropdownToggle'),
+            compactNav = window.matchMedia('(max-width: 992px), (hover: none)');
+
+      function closeMenu() {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Open menu');
+        navbar.classList.remove('menu-open');
+        dropdown.classList.remove('active');
+        dropdownToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      hamburger.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        hamburger.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        navbar.classList.toggle('menu-open', open);
+        if (!open) dropdown.classList.remove('active');
+      });
+
+      // tap to open on touch / small screens, CSS hover on desktop
+      dropdownToggle.addEventListener('click', function(e) {
+        if (compactNav.matches) {
+          e.preventDefault();
+          e.stopPropagation();
+          const active = dropdown.classList.toggle('active');
+          dropdownToggle.setAttribute('aria-expanded', String(active));
+        }
+      });
+      document.addEventListener('click', function(e) {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('active');
+          dropdownToggle.setAttribute('aria-expanded', 'false');
+        }
+        if (navLinks.classList.contains('open') && !navbar.contains(e.target)) closeMenu();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+      // close mobile menu after tapping a real link (not the Services toggle)
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        if (link === dropdownToggle) return;
+        link.addEventListener('click', closeMenu);
+      });
+
+      // reset menu state when resizing past the breakpoint
+      window.addEventListener('resize', () => { if (window.innerWidth > 992) closeMenu(); });
+
+      // reveal observer
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => revealObs.observe(el));
+
+      // Scroll-triggered electrical illustrations and installation sequence
+      const animatedBlocks = document.querySelectorAll('.tray-card, .sequence-list');
+      if ('IntersectionObserver' in window) {
+        const detailObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible', 'in-view');
+              detailObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        animatedBlocks.forEach(block => detailObserver.observe(block));
+      } else {
+        animatedBlocks.forEach(block => block.classList.add('visible', 'in-view'));
+      }
+
+      // workflow line animation
+      const workflow = document.getElementById('workflow');
+      if (workflow) {
+        const wfObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => { if (entry.isIntersecting) { workflow.classList.add('visible'); wfObs.unobserve(entry.target); } });
+        }, { threshold: 0.3 });
+        wfObs.observe(workflow);
+      }
+
+      // smooth scroll for internal anchors (safe against bare "#")
+      document.querySelectorAll('a[href^="#"], a[href^="index.html#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          const hash = href.includes('#') ? '#' + href.split('#')[1] : null;
+          if (!hash || hash.length < 2) return;
+          const target = document.querySelector(hash);
+          if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

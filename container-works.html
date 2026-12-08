@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Container Works | Gee Tech Service</title>
+  <meta name="description" content="Gee Tech Service provides container fabrication, modification, erection, shifting and relocation services for industrial and site requirements.">
+  <meta name="theme-color" content="#0b1117">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --primary:#d9635f; --primary-dark:#b8433f; --primary-light:#e88984;
+      --dark:#0b1117; --dark-2:#111922; --dark-3:#17212b;
+      --white:#fff; --off-white:#f5f7f8; --text:#17202a; --muted:#63717d;
+      --line:rgba(0,0,0,.09); --heading:'Space Grotesk',sans-serif;
+      --body:'Inter',sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{font-family:var(--body);color:var(--text);line-height:1.65;background:#fff;overflow-x:hidden}
+    body.menu-open{overflow:hidden}
+    a{color:inherit}
+    button{font:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1240px,calc(100% - 48px));margin:auto}
+    .section{padding:100px 0}
+    .section.alt{background:var(--off-white)}
+    .section.dark{background:var(--dark);color:#fff}
+    .section-head{max-width:720px;margin-bottom:44px}
+    .eyebrow,.section-label{display:inline-flex;align-items:center;gap:11px;color:var(--primary);font-size:.76rem;font-weight:700;letter-spacing:2.8px;text-transform:uppercase;margin-bottom:14px}
+    .eyebrow:before,.section-label:before{content:"";width:25px;height:2px;background:currentColor}
+    h1,h2,h3,h4{font-family:var(--heading);line-height:1.13}
+    .section-title{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-1.3px;color:var(--dark);margin-bottom:16px}
+    .dark .section-title{color:#fff}
+    .section-sub{font-size:1.02rem;color:#5b6873;max-width:680px}
+    .dark .section-sub{color:#aeb9c2}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 25px;border-radius:4px;text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.15px;border:1px solid transparent;transition:.3s var(--ease);cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-primary:hover{background:var(--primary-dark);transform:translateY(-3px);box-shadow:0 12px 26px #d9635f40}
+    .btn-outline{border-color:#ffffff70;color:#fff;background:transparent}
+    .btn-outline:hover{background:#fff;color:var(--dark);border-color:#fff}
+    .btn-dark{border-color:#17212b45;color:var(--dark)}
+    .btn-dark:hover{background:var(--dark);color:#fff}
+    .scroll-progress{position:fixed;z-index:1200;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-light))}
+
+    /* Navigation */
+    .navbar{position:fixed;z-index:1100;top:0;left:0;width:100%;padding:17px 0;background:transparent;transition:.35s}
+    .navbar.scrolled{background:#0b1117f5;backdrop-filter:blur(12px);padding:10px 0;border-bottom:1px solid #ffffff12;box-shadow:0 8px 30px #0003}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:190px}
+    .logo img{height:43px;width:auto}
+    .logo-fallback{display:none;color:#fff;font:700 1.35rem var(--heading)}
+    .logo-fallback span,.brand-name span{color:var(--primary)}
+    .brand-copy{display:flex;flex-direction:column;line-height:1.2}
+    .brand-name{font:700 1.05rem var(--heading);letter-spacing:.3px;color:#fff}
+    .brand-tagline{font-size:.63rem;letter-spacing:1px;color:#aeb7bf;text-transform:uppercase;margin-top:4px}
+    .nav-links{display:flex;align-items:center;gap:27px;list-style:none}
+    .nav-links a{position:relative;color:#ffffffc9;text-decoration:none;font-size:.88rem;font-weight:500;padding:9px 0;transition:.25s}
+    .nav-links a:hover,.nav-links a.active{color:#fff}
+    .nav-links a.active:after,.nav-links a:hover:after{content:"";position:absolute;left:0;bottom:2px;width:100%;height:2px;background:var(--primary)}
+    .dropdown{position:relative}
+    .dropdown-toggle{display:flex;align-items:center;gap:7px}
+    .dropdown-menu{position:absolute;top:100%;left:-18px;min-width:220px;list-style:none;padding:10px;background:var(--dark-2);border:1px solid #ffffff15;border-radius:6px;box-shadow:0 18px 35px #0005;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+    .dropdown:hover .dropdown-menu,.dropdown.open .dropdown-menu{opacity:1;visibility:visible;transform:none}
+    .dropdown-menu a{display:block;padding:10px 12px;border-radius:3px}
+    .dropdown-menu a:after{display:none!important}
+    .dropdown-menu a:hover{background:#ffffff0c;color:#fff}
+    .nav-actions{display:flex;align-items:center;gap:14px}
+    .nav-cta{background:var(--primary);color:#fff;padding:10px 17px;border-radius:30px;text-decoration:none;font-size:.8rem;font-weight:700;white-space:nowrap}
+    .nav-cta:hover{background:var(--primary-dark)}
+    .hamburger{display:none;background:none;border:0;width:42px;height:42px;color:#fff;cursor:pointer}
+    .hamburger span{display:block;width:25px;height:2px;background:#fff;margin:5px auto;transition:.25s}
+    .hamburger.active span:first-child{transform:translateY(7px) rotate(45deg)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:last-child{transform:translateY(-7px) rotate(-45deg)}
+
+    /* Hero */
+    .hero{min-height:760px;min-height:min(850px,100svh);position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(110deg,#091017 0%,#101b25 58%,#17232c 100%);color:#fff}
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 45%,#d9635f22,transparent 42%),linear-gradient(90deg,#0b1117 0%,#0b1117e8 43%,#0b111755 100%);z-index:1}
+    .hero-grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(90deg,transparent,#000)}
+    .hero-inner{position:relative;z-index:3;padding:150px 0 90px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+    .hero-copy{max-width:660px}
+    .hero .eyebrow{color:var(--primary-light)}
+    .hero h1{font-size:clamp(2.8rem,5.7vw,5.2rem);letter-spacing:-2.8px;max-width:720px;margin-bottom:24px}
+    .hero h1 span{color:var(--primary-light)}
+    .hero-copy>p{color:#c5cdd3;font-size:1.05rem;max-width:610px;margin-bottom:30px}
+    .hero-buttons{display:flex;flex-wrap:wrap;gap:13px}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:38px;color:#aab5be;font-size:.8rem}
+    .hero-note i{color:var(--primary-light);font-size:1.2rem}
+    .hero-visual{min-height:390px;display:grid;place-items:center;perspective:1000px;position:relative}
+    .hero-visual:after{content:"";position:absolute;width:78%;height:35px;bottom:28px;border-radius:50%;background:#0009;filter:blur(17px)}
+    .hero-container{position:relative;width:min(100%,510px);height:255px;transform-style:preserve-3d;animation:heroFloat 6s ease-in-out infinite;z-index:2}
+    .hero-container .front{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#45535d 0 5px,#53616b 5px 9px,#394650 9px 12px);border:3px solid #78838b;box-shadow:inset 0 0 0 9px #26323b;transform:translateZ(75px)}
+    .hero-container .front:before{content:"";position:absolute;inset:14px;background:repeating-linear-gradient(90deg,transparent 0 34px,#17212b80 35px 39px),linear-gradient(#ffffff12,#00000012);border:1px solid #ffffff35}
+    .hero-container .side{position:absolute;right:-150px;top:0;width:150px;height:100%;transform:rotateY(90deg);transform-origin:left;background:repeating-linear-gradient(90deg,#2e3b45 0 5px,#46545e 5px 10px);border:3px solid #6e7b84}
+    .hero-container .top{position:absolute;left:0;top:-150px;width:100%;height:150px;transform:rotateX(90deg);transform-origin:bottom;background:repeating-linear-gradient(90deg,#56636d 0 5px,#34414b 5px 10px);border:2px solid #7a858c}
+    .hero-container .front:after{content:"GEE TECH";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 1.5rem var(--heading);letter-spacing:5px;color:#ffffffa8;text-shadow:0 2px 5px #000}
+    .hero-caption{position:absolute;right:2%;bottom:5%;z-index:4;color:#aab5be;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+    @keyframes heroFloat{0%,100%{transform:rotateX(-8deg) rotateY(-20deg) translateY(0)}50%{transform:rotateX(-4deg) rotateY(-10deg) translateY(-13px)}}
+
+    /* Overview */
+    .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .overview-art{min-height:370px;position:relative;background:linear-gradient(145deg,#17232c,#0b1117);border-radius:8px;overflow:hidden;padding:35px;display:flex;align-items:flex-end}
+    .overview-art:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1117e8,transparent 75%),repeating-linear-gradient(90deg,transparent 0 48px,#ffffff09 49px 50px)}
+    .overview-art .art-label{position:relative;color:#fff;max-width:260px}
+    .art-label small{color:var(--primary-light);letter-spacing:2px;text-transform:uppercase;font-size:.7rem}
+    .art-label h3{font-size:2rem;margin-top:8px}
+    .art-outline{position:absolute;width:68%;height:43%;right:8%;top:18%;border:5px solid #aab4bb66;box-shadow:inset 0 0 0 7px #ffffff13;transform:skewY(-5deg)}
+    .art-outline:before{content:"";position:absolute;inset:10px;background:repeating-linear-gradient(90deg,transparent 0 25px,#ffffff28 26px 29px)}
+    .art-outline:after{content:"";position:absolute;left:12%;right:12%;bottom:-20px;height:12px;background:var(--primary);box-shadow:0 12px 25px #d9635f55}
+    .overview-copy p{color:#5b6873;margin-bottom:17px}
+    .overview-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
+    .overview-points div{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600}
+    .overview-points i{color:var(--primary);font-size:1.15rem}
+
+    /* Service cards and use cases */
+    .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .service-card{background:#fff;border:1px solid #0000000c;border-radius:7px;padding:32px;position:relative;overflow:hidden;transition:.35s var(--ease)}
+    .service-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary-light));transform:scaleX(0);transform-origin:left;transition:.35s}
+    .service-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #0b111710;border-color:#d9635f55}
+    .service-card:hover:before{transform:scaleX(1)}
+    .service-icon{width:54px;height:54px;display:grid;place-items:center;background:#d9635f15;color:var(--primary);border-radius:7px;font-size:1.55rem;margin-bottom:21px}
+    .service-card .number{position:absolute;right:25px;top:24px;color:#dce1e5;font:700 2.2rem var(--heading)}
+    .service-card h3{font-size:1.35rem;margin-bottom:11px}
+    .service-card p{color:#65717b;font-size:.92rem}
+    .use-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+    .use-card{padding:25px 15px;text-align:center;background:#fff;border:1px solid #ffffff18;border-radius:6px;transition:.3s}
+    .use-card:hover{transform:translateY(-6px);background:#ffffff0c;border-color:#d9635f77}
+    .use-card i{font-size:2rem;color:var(--primary-light);display:block;margin-bottom:13px}
+    .use-card h3{font-size:.95rem;color:#fff}
+
+    /* Explorer */
+    .explorer-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
+    .explorer-stage{position:relative;min-height:440px;border-radius:8px;background:radial-gradient(ellipse at center,#26343f 0%,#111922 65%,#0b1117 100%);overflow:hidden;display:grid;place-items:center;perspective:1000px}
+    .explorer-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:35px 35px;transform:perspective(500px) rotateX(55deg) scale(1.5);transform-origin:bottom}
+    .explorer-model{position:relative;width:min(70%,440px);height:205px;transform-style:preserve-3d;transition:transform .18s ease-out;z-index:2;cursor:grab;touch-action:pan-y}
+    .explorer-model:active{cursor:grabbing}
+    .model-face{position:absolute;inset:0;border:3px solid #82909a;background:repeating-linear-gradient(90deg,#52616b 0 5px,#3c4b55 5px 10px);box-shadow:inset 0 0 0 9px #25313a}
+    .model-face:before{content:"";position:absolute;inset:12px;background:repeating-linear-gradient(90deg,transparent 0 31px,#17212b99 32px 36px);border:1px solid #ffffff45}
+    .model-side{position:absolute;top:0;left:100%;width:95px;height:100%;transform:rotateY(90deg);transform-origin:left;background:repeating-linear-gradient(90deg,#2d3b45 0 5px,#45535d 5px 10px);border:3px solid #82909a}
+    .model-top{position:absolute;left:0;top:-95px;width:100%;height:95px;transform:rotateX(90deg);transform-origin:bottom;background:repeating-linear-gradient(90deg,#56636d 0 5px,#34414b 5px 10px);border:2px solid #82909a}
+    .hotspot{position:absolute;width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--primary);box-shadow:0 0 0 7px #d9635f35;cursor:pointer;z-index:5;animation:pulse 1.8s infinite}
+    .hotspot[data-point="frame"]{left:17%;top:25%}.hotspot[data-point="doors"]{right:18%;top:56%}.hotspot[data-point="reinforcement"]{left:48%;top:12%}.hotspot[data-point="fitout"]{left:57%;top:70%}.hotspot[data-point="foundation"]{left:30%;bottom:-5%}
+    @keyframes pulse{50%{box-shadow:0 0 0 13px #d9635f08}}
+    .explorer-hint{position:absolute;bottom:17px;left:20px;color:#aab5be;font-size:.72rem;z-index:4}
+    .explorer-info .section-label{color:var(--primary-light)}
+    .explorer-info h2{font-size:clamp(2rem,3.5vw,2.8rem);color:#fff;margin-bottom:14px}
+    .explorer-info>p{color:#aeb9c2;margin-bottom:25px}
+    .hotspot-list{display:grid;gap:9px}
+    .hotspot-btn{display:flex;align-items:center;gap:12px;text-align:left;background:#ffffff08;border:1px solid #ffffff16;color:#e7ebee;border-radius:4px;padding:12px 14px;cursor:pointer;transition:.25s}
+    .hotspot-btn span{color:var(--primary-light);font-size:.75rem;font-weight:700}
+    .hotspot-btn:hover,.hotspot-btn.active{background:#d9635f20;border-color:#d9635f88}
+    .hotspot-detail{margin-top:18px;padding:18px;background:#ffffff0b;border-left:3px solid var(--primary);min-height:112px}
+    .hotspot-detail h3{font-size:1.05rem;color:#fff;margin-bottom:6px}
+    .hotspot-detail p{font-size:.86rem;color:#aeb9c2}
+
+    /* Before after */
+    .comparison{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}
+    .compare-panel{position:relative;min-height:300px;overflow:hidden;border-radius:7px;background:#17232c;color:#fff;padding:26px;display:flex;align-items:flex-end}
+    .compare-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#081017e8,transparent 80%)}
+    .compare-panel.standard:after{content:"";position:absolute;width:70%;height:43%;top:18%;left:15%;border:5px solid #9ba6ae;background:repeating-linear-gradient(90deg,#4b5963 0 5px,#3c4a54 5px 10px);box-shadow:inset 0 0 0 8px #26323b}
+    .compare-panel.modified:after{content:"";position:absolute;width:70%;height:43%;top:18%;left:15%;border:5px solid #aab4bb;background:linear-gradient(90deg,#374956 0 28%,#243640 28% 31%,#50616b 31% 100%);box-shadow:inset 0 0 0 8px #26323b}
+    .compare-panel.modified .window{position:absolute;z-index:2;width:24%;height:13%;top:32%;left:45%;border:4px solid #d5e0e4;background:#85a4b4;box-shadow:0 0 18px #8eb8d155}
+    .compare-panel .compare-text{position:relative;z-index:3}
+    .compare-text small{color:var(--primary-light);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    .compare-text h3{font-size:1.55rem;margin-top:5px}
+    .compare-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+    .toggle-btn{padding:10px 18px;border:1px solid #17212b44;border-radius:30px;background:#fff;color:var(--dark);font-size:.82rem;font-weight:700;cursor:pointer}
+    .toggle-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .comparison-note{text-align:center;color:#64717b;font-size:.85rem;margin-top:12px}
+
+    /* Workflow */
+    .workflow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative;margin-top:48px}
+    .workflow:before{content:"";position:absolute;top:26px;left:7%;right:7%;height:2px;background:#d9635f55}
+    .workflow-step{text-align:center;position:relative;z-index:1;padding:0 8px}
+    .workflow-number{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:var(--primary);color:#fff;border:6px solid #fff;box-shadow:0 0 0 1px var(--primary);font:700 .85rem var(--heading)}
+    .workflow-step h3{font-size:.95rem;margin-bottom:8px}
+    .workflow-step p{font-size:.78rem;color:#697680}
+
+    /* Why us */
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+    .why-card{padding:27px;background:#fff;border:1px solid #0000000b;border-radius:6px;transition:.3s}
+    .why-card:hover{transform:translateY(-5px);box-shadow:0 14px 35px #0b111710}
+    .why-card i{font-size:1.8rem;color:var(--primary);display:block;margin-bottom:16px}
+    .why-card h3{font-size:1.08rem;margin-bottom:8px}
+    .why-card p{font-size:.87rem;color:#66737d}
+
+    /* Crane animation */
+    .installation{background:linear-gradient(120deg,#101a23,#1a2934);border-radius:8px;position:relative;overflow:hidden;min-height:340px;padding:42px;color:#fff}
+    .installation h3{font-size:1.7rem;max-width:450px;margin-bottom:9px}
+    .installation p{color:#b8c2ca;max-width:450px;font-size:.9rem}
+    .crane-scene{position:absolute;right:5%;bottom:0;width:46%;height:100%;min-width:300px}
+    .crane-beam{position:absolute;right:12%;top:12%;width:75%;height:8px;background:#d5d9db;transform:skewY(-8deg)}
+    .crane-beam:before{content:"";position:absolute;right:0;top:0;width:9px;height:200px;background:#8d9aa2;transform:skewY(8deg)}
+    .crane-cable{position:absolute;right:39%;top:17%;width:3px;height:100px;background:#d4d9dc;transform-origin:top;transition:height .8s}
+    .crane-hook{position:absolute;right:calc(39% - 10px);top:calc(17% + 96px);font-size:2rem;color:var(--primary-light);transition:top .8s}
+    .lift-container{position:absolute;right:10%;bottom:16%;width:72%;height:76px;border:4px solid #aab4bb;background:repeating-linear-gradient(90deg,#52616b 0 5px,#3c4b55 5px 10px);box-shadow:inset 0 0 0 7px #26323b;transition:transform 1s var(--ease)}
+    .lift-container:before{content:"";position:absolute;inset:10px;background:repeating-linear-gradient(90deg,transparent 0 30px,#17212b99 31px 34px)}
+    .lift-container:after{content:"GEE TECH";position:absolute;inset:0;display:grid;place-items:center;color:#ffffffa8;font:700 .85rem var(--heading);letter-spacing:3px}
+    .installation.animate .crane-cable{height:150px}
+    .installation.animate .crane-hook{top:calc(17% + 145px)}
+    .installation.animate .lift-container{transform:translateY(-48px)}
+    .install-ground{position:absolute;bottom:13%;right:3%;width:88%;height:5px;background:#d9635f}
+
+    /* Stacked container animation */
+    .stack-section{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}
+    .stack-copy p{color:#64717b;margin:14px 0 24px}
+    .stack-stage{min-height:330px;background:#111922;border-radius:8px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:48px}
+    .stack-stage:before{content:"";position:absolute;bottom:34px;width:80%;height:5px;background:var(--primary)}
+    .stacked-box{position:absolute;width:42%;height:76px;border:3px solid #87939b;background:repeating-linear-gradient(90deg,#52616b 0 5px,#3c4b55 5px 10px);box-shadow:inset 0 0 0 6px #26323b;opacity:0;transform:translateY(-170px) scale(.92)}
+    .stacked-box:before{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(90deg,transparent 0 27px,#17212b99 28px 31px)}
+    .stacked-box.one{left:8%;bottom:39px}
+    .stacked-box.two{right:8%;bottom:39px}
+    .stacked-box.three{left:29%;bottom:119px}
+    .stack-stage.build .stacked-box{opacity:1;transform:translateY(0) scale(1);transition:transform .8s var(--ease),opacity .3s}
+    .stack-stage.build .stacked-box.two{transition-delay:.22s}
+    .stack-stage.build .stacked-box.three{transition-delay:.44s}
+    .stack-caption{position:absolute;top:18px;left:22px;color:#aeb9c2;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+
+    /* FAQ / CTA / footer */
+    .faq-wrap{max-width:850px;margin:auto}
+    .faq-item{border-bottom:1px solid #00000018}
+    .faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;background:none;border:0;text-align:left;font:600 1rem var(--heading);color:var(--dark);cursor:pointer}
+    .faq-question i{color:var(--primary);transition:.25s}
+    .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+    .faq-answer>div{overflow:hidden}
+    .faq-answer p{padding:0 40px 20px 0;color:#66737d;font-size:.91rem}
+    .faq-item.open .faq-answer{grid-template-rows:1fr}
+    .faq-item.open .faq-question i{transform:rotate(45deg)}
+    .cta{position:relative;background:linear-gradient(115deg,#0b1117ed,#111922e8),url("image-cta-container.jpg") center/cover;padding:88px 20px;text-align:center;color:#fff}
+    .cta .section-label{color:var(--primary-light)}
+    .cta h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:14px}
+    .cta p{color:#b7c1c9;max-width:620px;margin:0 auto 28px}
+    .cta-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+    .contact-strip{background:var(--dark-2);padding:32px 0;color:#fff}
+    .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .contact-item{text-align:center}
+    .contact-item i{font-size:1.25rem;color:var(--primary-light)}
+    .contact-item h3{font-size:.82rem;letter-spacing:1px;margin:7px 0 3px}
+    .contact-item p,.contact-item a{font-size:.82rem;color:#aab5be;text-decoration:none;overflow-wrap:anywhere}
+    .footer{background:#080d12;color:#aab5be;padding:58px 0 25px}
+    .footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:35px;margin-bottom:38px}
+    .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+    .footer-brand img{height:35px;width:auto}
+    .footer h3{font-size:1rem;color:#fff;margin-bottom:16px}
+    .footer p,.footer li,.footer a{font-size:.86rem;color:#9aa6af}
+    .footer ul{list-style:none}
+    .footer li{margin-bottom:9px}
+    .footer a{text-decoration:none;transition:.2s}
+    .footer a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid #ffffff14;padding-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.8rem}
+    .floating-actions{position:fixed;left:18px;bottom:24px;z-index:900;display:grid;gap:11px}
+    .fab{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:1.25rem;box-shadow:0 7px 20px #0003;transition:.25s}
+    .fab:hover{transform:translateY(-4px) scale(1.05)}
+    .fab-call{background:var(--primary)}.fab-wa{background:#25d366}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s var(--ease)}
+    .reveal.visible{opacity:1;transform:none}
+    .reveal-left{opacity:0;transform:translateX(-25px);transition:.7s}
+    .reveal-left.visible{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.reveal-left{opacity:1;transform:none}}
+
+    @media(max-width:1050px){
+      .nav-links{gap:17px}.nav-links a{font-size:.82rem}.nav-cta{padding:9px 12px}
+      .hero-inner{grid-template-columns:1fr  .85fr}.hero-container{transform:scale(.78) rotateY(-12deg)}
+      .use-grid{grid-template-columns:repeat(3,1fr)}.workflow{grid-template-columns:repeat(3,1fr);row-gap:30px}.workflow:before{display:none}
+      .footer-grid{grid-template-columns:1.5fr 1fr;row-gap:30px}
+    }
+    @media(max-width:800px){
+      .container{width:min(100% - 36px,680px)}.section{padding:76px 0}
+      .hamburger{display:block}.nav-actions{margin-left:auto}
+      .nav-links{display:none;position:fixed;top:69px;left:0;right:0;bottom:0;background:#111922;padding:28px 28px 60px;overflow:auto;align-items:stretch;gap:8px;flex-direction:column}
+      .nav-links.open{display:flex}.nav-links>li>a{display:block;padding:13px 4px;font-size:1rem}
+      .nav-links a.active:after,.nav-links a:hover:after{display:none}
+      .dropdown-menu{display:none;position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;background:#ffffff08;border:0;margin:5px 0 8px 12px}
+      .dropdown.open .dropdown-menu{display:block}.dropdown-menu a{font-size:.9rem!important}
+      .dropdown-toggle{justify-content:space-between}.dropdown-toggle i{transition:.2s}.dropdown.open .dropdown-toggle i{transform:rotate(180deg)}
+      .nav-cta{display:none}.brand-tagline{display:none}
+      .hero{min-height:auto}.hero-inner{grid-template-columns:1fr;padding:135px 0 65px;gap:0}
+      .hero h1{font-size:clamp(2.7rem,9vw,4.5rem)}.hero-visual{min-height:290px;margin-top:15px;overflow:hidden}
+      .hero-container{transform:scale(.72) rotateY(-15deg);animation:none}
+      .overview-grid,.explorer-layout,.stack-section{grid-template-columns:1fr;gap:35px}
+      .overview-art{min-height:300px}.explorer-stage{min-height:370px}
+      .why-grid{grid-template-columns:repeat(2,1fr)}
+      .crane-scene{opacity:.5;right:-10%;width:55%}.installation{min-height:360px}
+      .contact-grid{grid-template-columns:repeat(2,1fr);row-gap:28px}
+    }
+    @media(max-width:560px){
+      .container{width:calc(100% - 32px)}.section{padding:62px 0}
+      .logo{min-width:0}.logo img{height:37px}.brand-name{font-size:.95rem}
+      .hero-inner{padding-top:120px}.hero h1{letter-spacing:-1.6px}.hero-copy>p{font-size:.94rem}
+      .hero-buttons .btn{width:100%}.hero-note{margin-top:25px}
+      .hero-visual{min-height:230px}.hero-container{transform:scale(.54) rotateY(-15deg)}
+      .overview-points{grid-template-columns:1fr}.service-grid,.comparison{grid-template-columns:1fr}
+      .service-card{padding:25px}.use-grid{grid-template-columns:repeat(2,1fr)}
+      .explorer-stage{min-height:290px}.explorer-model{transform:scale(.72);width:65%;height:155px}
+      .model-side{width:65px}.model-top{height:65px;top:-65px}
+      .workflow{grid-template-columns:1fr 1fr;gap:25px 12px}
+      .workflow-step p{font-size:.75rem}
+      .why-grid{grid-template-columns:1fr}.installation{padding:28px 24px;min-height:400px}
+      .crane-scene{width:100%;right:-12%;opacity:.4}.installation h3,.installation p{position:relative;z-index:2}
+      .stack-stage{min-height:270px}.stacked-box{height:60px}
+      .contact-grid{grid-template-columns:1fr 1fr;gap:24px 12px}
+      .footer-grid{grid-template-columns:1fr;gap:26px}.footer-bottom{flex-direction:column}
+      .floating-actions{left:10px;bottom:14px}.fab{width:43px;height:43px}
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="Gee Tech Service home">
+        <img src="logo.png" alt="Gee Tech Service logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+        <span class="logo-fallback">GEE <span>TECH</span></span>
+        <span class="brand-copy"><span class="brand-name">GEE <span>TECH</span> SERVICE</span><span class="brand-tagline">Skilled Hands, Solid Results</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown" id="servicesDropdown">
+          <a href="#" class="dropdown-toggle active" id="dropdownToggle" aria-expanded="false">Services <i class="bi bi-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="instrumentation.html">Instrumentation</a></li>
+            <li><a href="electrical.html">Electrical</a></li>
+            <li><a href="mechanical.html">Mechanical</a></li>
+            <li><a href="container-works.html" class="active">Container Works</a></li>
+          </ul>
+        </li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="nav-cta" href="index.html#contact"><i class="bi bi-chat-square-text"></i> Get a Quote</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Gee Tech Service / Container Works</span>
+          <h1>Container Works.<br><span>Built Around Your Needs.</span></h1>
+          <p>Complete container fabrication, modification, and erection services — durable, functional container units built to your exact site and operational requirements.</p>
+          <div class="hero-buttons">
+            <a href="#services" class="btn btn-primary">Explore Our Services <i class="bi bi-arrow-down"></i></a>
+            <a href="index.html#contact" class="btn btn-outline">Discuss Your Requirement</a>
+          </div>
+          <div class="hero-note"><i class="bi bi-shield-check"></i><span>Practical container solutions for industrial and site operations</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of an industrial shipping container">
+          <div class="hero-container" aria-hidden="true"><div class="top"></div><div class="front"></div><div class="side"></div></div>
+          <span class="hero-caption">Fabrication · Modification · Erection</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+      <div class="container overview-grid">
+        <div class="overview-art reveal">
+          <div class="art-outline"></div>
+          <div class="art-label"><small>Container solutions</small><h3>Made for the worksite.</h3></div>
+        </div>
+        <div class="overview-copy reveal">
+          <span class="section-label">Our Expertise</span>
+          <h2 class="section-title">Container solutions from concept to site placement.</h2>
+          <p>Gee Tech Service provides complete container fabrication, modification, and erection services. We focus on creating durable, functional units that respond to your site conditions and operational requirements.</p>
+          <p>Whether you need a newly fabricated unit, an existing container modified for a specific purpose, or support with positioning and relocation, our team can discuss the scope and plan the work around your requirements.</p>
+          <div class="overview-points">
+            <div><i class="bi bi-check-circle-fill"></i> Custom-built units</div>
+            <div><i class="bi bi-check-circle-fill"></i> Practical modifications</div>
+            <div><i class="bi bi-check-circle-fill"></i> Site positioning support</div>
+            <div><i class="bi bi-check-circle-fill"></i> Relocation assistance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section alt" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">What We Do</span>
+          <h2 class="section-title">Our Container Works Capabilities</h2>
+          <p class="section-sub">From fabrication to relocation, we provide container services planned around the intended use, site layout and project scope.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span class="number">01</span><div class="service-icon"><i class="bi bi-box-seam"></i></div>
+            <h3>Container Fabrication</h3>
+            <p>Fabrication of container units through cutting, welding and structural assembly. Units can be planned for site offices, storage, control rooms or equipment housing according to the project requirements.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="number">02</span><div class="service-icon"><i class="bi bi-tools"></i></div>
+            <h3>Container Modification</h3>
+            <p>Modification of existing containers with required cutouts, doors, openings, reinforcement and internal alterations to adapt the unit for a new operational purpose.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="number">03</span><div class="service-icon"><i class="bi bi-building-gear"></i></div>
+            <h3>Container Erection &amp; Positioning</h3>
+            <p>On-site placement and erection support, including attention to alignment, leveling and suitable foundation support based on the site and installation requirements.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="number">04</span><div class="service-icon"><i class="bi bi-truck"></i></div>
+            <h3>Container Shifting &amp; Relocation</h3>
+            <p>Container shifting and repositioning within a facility or to another location, with the work planned to help reduce handling risks, damage and operational downtime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="section dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Where Containers Work</span>
+          <h2 class="section-title">Designed Around Your Application</h2>
+          <p class="section-sub">Container units can be configured for a range of site and industrial functions. Final layouts and fit-outs are confirmed against the project scope.</p>
+        </div>
+        <div class="use-grid">
+          <article class="use-card reveal"><i class="bi bi-buildings"></i><h3>Site Offices</h3></article>
+          <article class="use-card reveal"><i class="bi bi-boxes"></i><h3>Storage Units</h3></article>
+          <article class="use-card reveal"><i class="bi bi-display"></i><h3>Control Rooms</h3></article>
+          <article class="use-card reveal"><i class="bi bi-gear-wide-connected"></i><h3>Equipment Housing</h3></article>
+          <article class="use-card reveal"><i class="bi bi-lightning-charge"></i><h3>Panel / Electrical Rooms</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE EXPLORER -->
+    <section class="section dark" id="explorer" style="padding-top:0">
+      <div class="container explorer-layout">
+        <div class="explorer-stage reveal" id="explorerStage">
+          <div class="explorer-model" id="explorerModel" aria-label="Interactive container model. Drag to rotate.">
+            <div class="model-top"></div><div class="model-face">
+              <button class="hotspot" data-point="frame" aria-label="Structural frame details"></button>
+              <button class="hotspot" data-point="doors" aria-label="Cutouts and doors details"></button>
+              <button class="hotspot" data-point="reinforcement" aria-label="Reinforcement details"></button>
+              <button class="hotspot" data-point="fitout" aria-label="Internal fit-out details"></button>
+              <button class="hotspot" data-point="foundation" aria-label="Foundation support details"></button>
+            </div><div class="model-side"></div>
+          </div>
+          <span class="explorer-hint"><i class="bi bi-arrows-move"></i> Drag to rotate · Select a hotspot to explore</span>
+        </div>
+        <div class="explorer-info reveal">
+          <span class="section-label">Interactive Explorer</span>
+          <h2>Explore the details that make a container work.</h2>
+          <p>Select a point on the container model or use the list below to view the role of each component. This is an illustrative guide; actual specifications depend on the approved project design.</p>
+          <div class="hotspot-list">
+            <button class="hotspot-btn active" data-select="frame"><span>01</span> Structural Frame</button>
+            <button class="hotspot-btn" data-select="doors"><span>02</span> Cutouts &amp; Doors</button>
+            <button class="hotspot-btn" data-select="reinforcement"><span>03</span> Reinforcement</button>
+            <button class="hotspot-btn" data-select="fitout"><span>04</span> Internal Fit-out</button>
+            <button class="hotspot-btn" data-select="foundation"><span>05</span> Foundation Support</button>
+          </div>
+          <div class="hotspot-detail" aria-live="polite">
+            <h3 id="hotspotTitle">Structural Frame</h3>
+            <p id="hotspotDescription">The main structural framework provides the base structure for the container unit. Member sizes and construction details are determined by the intended use and design requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section class="section alt" id="modification">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Modification Concepts</span>
+          <h2 class="section-title">From Standard Container to Purpose-Built Space</h2>
+          <p class="section-sub">Explore a visual concept of how an existing container can be adapted for a different operational requirement.</p>
+        </div>
+        <div class="comparison" id="comparison">
+          <div class="compare-panel standard">
+            <div class="compare-text"><small>Starting point</small><h3>Standard Container</h3></div>
+          </div>
+          <div class="compare-panel modified">
+            <span class="window"></span>
+            <div class="compare-text"><small>Illustrative outcome</small><h3>Modified Office / Control Room</h3></div>
+          </div>
+        </div>
+        <div class="compare-controls" role="group" aria-label="Container comparison view">
+          <button class="toggle-btn active" data-view="both">Compare Both</button>
+          <button class="toggle-btn" data-view="standard">Standard Container</button>
+          <button class="toggle-btn" data-view="modified">Modified Concept</button>
+        </div>
+        <p class="comparison-note">Illustrative visual only. Doors, windows, insulation, electrical fit-out and other modifications are subject to project confirmation.</p>
+      </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Our Process</span>
+          <h2 class="section-title">A Clear Process. A Well-Planned Installation.</h2>
+          <p class="section-sub">A coordinated sequence helps take the work from initial requirement through fabrication and final site positioning.</p>
+        </div>
+        <div class="workflow">
+          <article class="workflow-step reveal"><div class="workflow-number">01</div><h3>Requirement &amp; Drawing</h3><p>Understand the intended use, dimensions and site requirements.</p></article>
+          <article class="workflow-step reveal"><div class="workflow-number">02</div><h3>Fabrication / Modification</h3><p>Carry out the agreed structural and modification scope.</p></article>
+          <article class="workflow-step reveal"><div class="workflow-number">03</div><h3>Finishing</h3><p>Complete the specified finishing and fit-out work.</p></article>
+          <article class="workflow-step reveal"><div class="workflow-number">04</div><h3>Transport / Shifting</h3><p>Coordinate movement and handling to the designated site.</p></article>
+          <article class="workflow-step reveal"><div class="workflow-number">05</div><h3>Positioning &amp; Leveling</h3><p>Position the unit and check alignment and level.</p></article>
+          <article class="workflow-step reveal"><div class="workflow-number">06</div><h3>Final Fixing</h3><p>Complete agreed fixing checks and project handover.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Why Gee Tech Service</span>
+          <h2 class="section-title">Practical Execution. Attention to Site Details.</h2>
+          <p class="section-sub">Our container works approach focuses on the details that matter during fabrication, movement and installation.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal"><i class="bi bi-rulers"></i><h3>Precise Leveling</h3><p>Attention to alignment and leveling during container placement, based on the site conditions.</p></article>
+          <article class="why-card reveal"><i class="bi bi-shield-check"></i><h3>Secure Foundation Support</h3><p>Positioning and support planned with the required foundation and fixing arrangements in mind.</p></article>
+          <article class="why-card reveal"><i class="bi bi-cone-striped"></i><h3>Careful Handling</h3><p>Shifting and relocation planned to help limit avoidable handling damage and disruption.</p></article>
+          <article class="why-card reveal"><i class="bi bi-sliders"></i><h3>Application-Led Solutions</h3><p>Fabrication and modifications considered around the unit's intended operational purpose.</p></article>
+          <article class="why-card reveal"><i class="bi bi-diagram-3"></i><h3>Coordinated Execution</h3><p>Fabrication, finishing, transport and positioning considered as connected project stages.</p></article>
+          <article class="why-card reveal"><i class="bi bi-clipboard-check"></i><h3>Defined Project Scope</h3><p>Work requirements and installation expectations can be discussed and confirmed before execution.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRANE INSTALLATION ANIMATION -->
+    <section class="section">
+      <div class="container">
+        <div class="installation reveal" id="installation">
+          <div class="section-label">On-Site Positioning</div>
+          <h3>Planned movement. Careful positioning. A ready site unit.</h3>
+          <p>Container erection and placement require attention to access, lifting arrangements, alignment and the prepared support area. The installation sequence is planned around site conditions.</p>
+          <div class="crane-scene" aria-hidden="true">
+            <div class="crane-beam"></div><div class="crane-cable"></div><div class="crane-hook"><i class="bi bi-link-45deg"></i></div>
+            <div class="lift-container"></div><div class="install-ground"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACKED CONTAINERS -->
+    <section class="section alt">
+      <div class="container stack-section">
+        <div class="stack-copy reveal">
+          <span class="section-label">Built for Site Requirements</span>
+          <h2 class="section-title">Container layouts planned around available space.</h2>
+          <p>Where the project calls for multiple container units, layout, access, support and positioning requirements should be reviewed together. The visual illustrates a possible stacked arrangement only; feasibility and engineering approval must be confirmed for each site.</p>
+          <button class="btn btn-primary" id="buildStack"><i class="bi bi-boxes"></i> Replay Build Animation</button>
+        </div>
+        <div class="stack-stage reveal" id="stackStage" aria-label="Animated illustration of stacked container units">
+          <span class="stack-caption">Container arrangement concept</span>
+          <div class="stacked-box one"></div><div class="stacked-box two"></div><div class="stacked-box three"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+          <span class="section-label">Frequently Asked Questions</span>
+          <h2 class="section-title">A Few Things You May Want to Know</h2>
+          <p class="section-sub" style="margin:auto">Some common questions about container fabrication, modification and installation.</p>
+        </div>
+        <div class="faq-wrap">
+          <article class="faq-item open">
+            <button class="faq-question" aria-expanded="true">What types of container work do you undertake?<i class="bi bi-plus-lg"></i></button>
+            <div class="faq-answer"><div><p>Gee Tech Service's container works scope includes container fabrication, modification, erection and positioning, as well as shifting and relocation support.</p></div></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">Can an existing container be modified for a new purpose?<i class="bi bi-plus-lg"></i></button>
+            <div class="faq-answer"><div><p>Existing containers can be assessed for suitable modifications such as openings, doors, reinforcement and internal alterations. The feasibility and scope depend on the container's condition and intended use.</p></div></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">Can containers be used as site offices or equipment rooms?<i class="bi bi-plus-lg"></i></button>
+            <div class="faq-answer"><div><p>Container units may be configured for site offices, storage, control rooms and equipment housing. Panel or electrical room applications should be confirmed against the required technical and safety specifications.</p></div></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">Do you provide container shifting and relocation?<i class="bi bi-plus-lg"></i></button>
+            <div class="faq-answer"><div><p>Shifting and relocation support can be discussed for movement within a site or to another location. Access, lifting method, transport and site conditions need to be reviewed before confirming the scope.</p></div></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">What information should I share to request a quotation?<i class="bi bi-plus-lg"></i></button>
+            <div class="faq-answer"><div><p>Share the intended use, approximate dimensions, new fabrication or modification requirement, site location, photographs or drawings if available, and your expected timeline. The team can then discuss the project scope.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <span class="section-label">Let's Discuss Your Project</span>
+      <h2>Need a Container Solution?</h2>
+      <p>Tell us about your fabrication, modification, erection or relocation requirement. Our team can discuss the scope and the next steps with you.</p>
+      <div class="cta-actions">
+        <a href="index.html#contact" class="btn btn-primary">Contact Gee Tech Service <i class="bi bi-arrow-right"></i></a>
+        <a href="https://wa.me/91XXXXXXXXXX" class="btn btn-outline" target="_blank" rel="noopener">WhatsApp Us <i class="bi bi-whatsapp"></i></a>
+      </div>
+    </section>
+
+    <!-- CONTACT STRIP -->
+    <section class="contact-strip">
+      <div class="container contact-grid">
+        <div class="contact-item"><i class="bi bi-telephone"></i><h3>CALL US</h3><a href="tel:+91XXXXXXXXXX">[PHONE NUMBER]</a></div>
+        <div class="contact-item"><i class="bi bi-envelope"></i><h3>EMAIL</h3><a href="mailto:info@example.com">[EMAIL ADDRESS]</a></div>
+        <div class="contact-item"><i class="bi bi-geo-alt"></i><h3>LOCATION</h3><p>[COMPANY ADDRESS]</p></div>
+        <div class="contact-item"><i class="bi bi-clock"></i><h3>WORKING HOURS</h3><p>Mon–Sat, 9:00 AM – 6:00 PM</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="logo.png" alt="Gee Tech Service logo" onerror="this.style.display='none'"><h3 style="margin:0">GEE TECH SERVICE</h3></div>
+          <p>Skilled Hands, Solid Results — MEI solutions since 1998.</p>
+        </div>
+        <div><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="clients.html">Clients</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        <div><h3>Our Services</h3><ul><li><a href="instrumentation.html">Instrumentation</a></li><li><a href="electrical.html">Electrical</a></li><li><a href="mechanical.html">Mechanical</a></li><li><a href="container-works.html">Container Works</a></li></ul></div>
+        <div><h3>Contact</h3><ul><li>[PHONE NUMBER]</li><li>[EMAIL ADDRESS]</li><li>[COMPANY ADDRESS]</li><li><a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Gee Tech Service. All Rights Reserved.</span><span>Designed for industrial excellence.</span></div>
+    </div>
+  </footer>
+
+  <div class="floating-actions">
+    <a class="fab fab-call" href="tel:+91XXXXXXXXXX" aria-label="Call Gee Tech Service"><i class="bi bi-telephone-fill"></i></a>
+    <a class="fab fab-wa" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp Gee Tech Service"><i class="bi bi-whatsapp"></i></a>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (selector, scope=document) => scope.querySelector(selector);
+      const $$ = (selector, scope=document) => [...scope.querySelectorAll(selector)];
+
+      // Navbar, mobile menu and scroll progress
+      const navbar = $('#navbar'), hamburger = $('#hamburger'), navLinks = $('#navLinks');
+      const dropdown = $('#servicesDropdown'), dropdownToggle = $('#dropdownToggle');
+      const closeMenu = () => {
+        navLinks.classList.remove('open'); hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-open');
+        dropdown.classList.remove('open'); dropdownToggle.setAttribute('aria-expanded','false');
+      };
+      hamburger.addEventListener('click', () => {
+        const open = !navLinks.classList.contains('open');
+        navLinks.classList.toggle('open',open); hamburger.classList.toggle('active',open);
+        hamburger.setAttribute('aria-expanded',String(open)); document.body.classList.toggle('menu-open',open);
+      });
+      dropdownToggle.addEventListener('click', e => {
+        if (window.innerWidth <= 800) {
+          e.preventDefault(); const open = !dropdown.classList.contains('open');
+          dropdown.classList.toggle('open',open); dropdownToggle.setAttribute('aria-expanded',String(open));
+        }
+      });
+      $$('.nav-links a').forEach(a => { if(a !== dropdownToggle) a.addEventListener('click',closeMenu); });
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+      const progress = $('#scrollProgress');
+      const onScroll = () => {
+        navbar.classList.toggle('scrolled',window.scrollY>40);
+        const max = document.documentElement.scrollHeight-window.innerHeight;
+        progress.style.width = (max>0 ? window.scrollY/max*100 : 0)+'%';
+      };
+      window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+      // Reveal-on-scroll
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}
+        });
+      },{threshold:.12,rootMargin:'0px 0px -25px 0px'});
+      $$('.reveal,.reveal-left').forEach(el=>revealObserver.observe(el));
+
+      // Interactive container explorer: mouse / touch drag
+      const model = $('#explorerModel'), stage = $('#explorerStage');
+      let rotX=-8,rotY=-18,dragging=false,startX=0,startY=0,baseX=rotX,baseY=rotY;
+      const renderModel=()=>{model.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`};
+      renderModel();
+      model.addEventListener('pointerdown',e=>{
+        if(e.target.classList.contains('hotspot'))return;
+        dragging=true;startX=e.clientX;startY=e.clientY;baseX=rotX;baseY=rotY;
+        model.setPointerCapture(e.pointerId);
+      });
+      model.addEventListener('pointermove',e=>{
+        if(!dragging)return;
+        rotY=baseY+(e.clientX-startX)*.45;rotX=Math.max(-28,Math.min(18,baseX-(e.clientY-startY)*.25));renderModel();
+      });
+      model.addEventListener('pointerup',()=>dragging=false);
+      model.addEventListener('pointercancel',()=>dragging=false);
+      if(window.matchMedia('(hover:hover)').matches){
+        stage.addEventListener('mousemove',e=>{
+          if(dragging)return;
+          const r=stage.getBoundingClientRect();
+          const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+          model.style.transform=`rotateX(${-8-y*8}deg) rotateY(${-18+x*15}deg)`;
+        });
+        stage.addEventListener('mouseleave',()=>{if(!dragging)renderModel()});
+      }
+
+      // Hotspot content
+      const details = {
+        frame:{title:'Structural Frame',text:'The main structural framework provides the base structure for the container unit. Member sizes and construction details are determined by the intended use and design requirements.'},
+        doors:{title:'Cutouts & Doors',text:'Doorways, access openings and other cutouts can be planned to suit movement, access and operational needs. Their position and size must be coordinated with the structural design.'},
+        reinforcement:{title:'Reinforcement',text:'Selected areas may require additional reinforcement where openings, equipment loads or site conditions call for it. The required method is confirmed during technical review.'},
+        fitout:{title:'Internal Fit-out',text:'Internal arrangements may include partitions, work areas, equipment provisions and service routing, depending on whether the unit is intended for office, control or equipment use.'},
+        foundation:{title:'Foundation Support',text:'The support arrangement should suit the ground conditions, container loads and positioning plan. Foundation and anchoring requirements must be confirmed for each installation.'}
+      };
+      function selectHotspot(key){
+        const d=details[key];if(!d)return;
+        $('#hotspotTitle').textContent=d.title;$('#hotspotDescription').textContent=d.text;
+        $$('[data-select]').forEach(b=>b.classList.toggle('active',b.dataset.select===key));
+      }
+      $$('[data-select]').forEach(b=>b.addEventListener('click',()=>selectHotspot(b.dataset.select)));
+      $$('.hotspot').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();selectHotspot(b.dataset.point)}));
+
+      // Comparison controls
+      const comparison=$('#comparison');
+      $$('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{
+        $$('[data-view]').forEach(b=>b.classList.toggle('active',b===btn));
+        const view=btn.dataset.view;
+        comparison.querySelector('.standard').style.display=view==='modified'?'none':'flex';
+        comparison.querySelector('.modified').style.display=view==='standard'?'none':'flex';
+      }));
+
+      // FAQ accordion
+      $$('.faq-question').forEach(btn=>btn.addEventListener('click',()=>{
+        const item=btn.closest('.faq-item'),willOpen=!item.classList.contains('open');
+        $$('.faq-item').forEach(other=>{other.classList.remove('open');$('.faq-question',other).setAttribute('aria-expanded','false')});
+        if(willOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true')}
+      }));
+
+      // Crane lowering / lifting visual when section enters view
+      const install=$('#installation');
+      const installObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting){install.classList.add('animate');installObserver.unobserve(install)}});
+      },{threshold:.35});
+      installObserver.observe(install);
+
+      // Stacked-container build-up animation
+      const stack=$('#stackStage'),buildButton=$('#buildStack');
+      const playStack=()=>{stack.classList.remove('build');void stack.offsetWidth;requestAnimationFrame(()=>stack.classList.add('build'))};
+      const stackObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting){playStack();stackObserver.unobserve(stack)}});
+      },{threshold:.3});
+      stackObserver.observe(stack);
+      buildButton.addEventListener('click',playStack);
+
+      // Current copyright year
+      $('#year').textContent=new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

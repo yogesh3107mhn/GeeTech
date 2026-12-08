@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients | Gee Tech Service</title>
+  <meta name="description" content="Explore the organizations currently served by Gee Tech Service and discover our technical capabilities across Mechanical, Electrical, Instrumentation and Container Works.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    /* ---------- GLOBAL RESET & VARIABLES ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #D9635F;
+      --primary-dark: #B8433F;
+      --primary-light: #E88984;
+      --dark: #0B1117;
+      --dark-2: #111922;
+      --dark-3: #17212B;
+      --white: #FFFFFF;
+      --off-white: #F5F7F8;
+      --text-dark: #17202A;
+      --text-light: #B6C0C8;
+      --border-dark: rgba(255,255,255,0.10);
+      --border-light: rgba(0,0,0,0.08);
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      --transition-slow: 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section-padding { padding: 90px 0; }
+    .section-label {
+      font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--primary); font-weight: 600; display: inline-block;
+      margin-bottom: 10px; border-left: 3px solid var(--primary); padding-left: 12px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem,5vw,3.2rem);
+      font-weight: 700; line-height: 1.1; margin-bottom: 18px; color: var(--dark);
+    }
+    .section-sub { font-size: 1.1rem; color: #2d3a47; max-width: 640px; margin-bottom: 8px; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-primary {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center;
+      gap: 8px; background: var(--primary); color: var(--white); font-weight: 600;
+      padding: 14px 32px; border: none; border-radius: 4px; font-size: 0.95rem;
+      transition: var(--transition), box-shadow var(--transition);
+      text-decoration: none; cursor: pointer; letter-spacing: 0.3px;
+    }
+    .btn-primary i { transition: transform 0.25s ease; }
+    .btn-primary:hover { background: var(--primary-dark); color: var(--white); box-shadow: 0 10px 26px rgba(217,99,95,0.35); transform: translateY(-2px); }
+    .btn-primary:hover i { transform: translateX(6px); }
+    .btn-outline-light {
+      display: inline-flex; align-items: center; gap: 8px; background: transparent;
+      color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); padding: 12px 28px;
+      border-radius: 4px; font-weight: 500; transition: var(--transition);
+      text-decoration: none; font-size: 0.95rem;
+    }
+    .btn-outline-light:hover { background: var(--white); color: var(--dark); border-color: var(--white); transform: translateY(-2px); }
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; gap: 8px; background: transparent;
+      color: var(--dark); border: 1.5px solid rgba(0,0,0,0.2); padding: 12px 28px;
+      border-radius: 4px; font-weight: 500; transition: var(--transition);
+      text-decoration: none; font-size: 0.95rem;
+    }
+    .btn-outline-dark:hover { background: var(--dark); color: var(--white); border-color: var(--dark); transform: translateY(-2px); }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      padding: 16px 0; transition: all 0.35s ease; background: transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(11,17,23,0.96); backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.06); padding: 10px 0;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.2);
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+      transition: var(--transition);
+    }
+    .logo:hover { transform: translateY(-1px); }
+    .logo img { height: 42px; width: auto; display: block; transition: var(--transition); }
+    .logo:hover img { transform: rotate(-4deg) scale(1.05); }
+    .logo-text-fallback {
+      font-family: var(--font-heading); font-weight: 700; font-size: 1.6rem;
+      color: var(--white); letter-spacing: -0.5px; display: none;
+    }
+    .logo-text-fallback span { color: var(--primary); }
+    .logo-copy { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-copy .brand-name {
+      font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem;
+      color: var(--white); letter-spacing: 0.5px;
+    }
+    .logo-copy .brand-name span { color: var(--primary); }
+    .logo-copy .brand-tagline {
+      font-size: 0.68rem; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.6px; text-transform: uppercase; margin-top: 2px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 500;
+      font-size: 0.95rem; transition: var(--transition); position: relative;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--primary); transition: var(--transition);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--white); }
+    .nav-links a.active::after { width: 100%; }
+
+    .dropdown { position: relative; }
+    .dropdown > a { display: flex; align-items: center; gap: 4px; }
+    .dropdown > a i { font-size: 0.7rem; transition: transform 0.3s ease; }
+    .dropdown:hover > a i, .dropdown.active > a i { transform: rotate(180deg); }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 12px); left: 0; min-width: 220px;
+      background: var(--dark-2); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 6px;
+      padding: 10px 0; opacity: 0; visibility: hidden;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5); z-index: 1000; list-style: none;
+    }
+    .dropdown:hover .dropdown-menu,
+    .dropdown.active .dropdown-menu {
+      opacity: 1; visibility: visible; transform: translateY(0) scale(1);
+    }
+    .dropdown-menu li a {
+      display: block; padding: 10px 20px; color: rgba(255,255,255,0.75);
+      font-weight: 400; font-size: 0.9rem; border-left: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .dropdown-menu li a:hover {
+      background: rgba(255,255,255,0.04); color: var(--white);
+      border-left-color: var(--primary); padding-left: 24px;
+    }
+    .dropdown-menu li a::after { display: none; }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .book-appt {
+      position: relative; overflow: hidden; background: var(--primary);
+      color: var(--white); padding: 10px 22px; border-radius: 30px;
+      font-size: 0.82rem; font-weight: 600; text-decoration: none;
+      transition: var(--transition), box-shadow var(--transition);
+      border: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .book-appt:hover {
+      background: var(--primary-dark); color: white;
+      box-shadow: 0 8px 20px rgba(217,99,95,0.35); transform: translateY(-2px);
+    }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; background: transparent;
+      border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2.5px; background: var(--white);
+      transition: var(--transition); border-radius: 2px;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* ---------- FLOATING ACTIONS (left side) ---------- */
+    .floating-actions-left {
+      position: fixed; left: 20px; bottom: 100px; z-index: 997;
+      display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
+    }
+    .fab-left {
+      display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 50%; color: var(--white);
+      font-size: 1.4rem; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .fab-left .fab-tooltip-left {
+      position: absolute; left: 66px; top: 50%;
+      transform: translateY(-50%) translateX(-8px);
+      background: var(--dark); color: var(--white); padding: 6px 14px;
+      border-radius: 4px; font-size: 0.8rem; font-weight: 500;
+      white-space: nowrap; opacity: 0; pointer-events: none;
+      transition: var(--transition);
+    }
+    .fab-left:hover .fab-tooltip-left {
+      opacity: 1; transform: translateY(-50%) translateX(0);
+    }
+    .fab-whatsapp-left { background: #25D366; }
+    .fab-call-left { background: var(--primary); }
+    .fab-left:hover { transform: scale(1.08) translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
+    /* ---------- HERO ---------- */
+    .page-hero {
+      min-height: 65vh; display: flex; align-items: center; position: relative;
+      background: var(--dark); overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background: url('image1.png') center center / cover no-repeat;
+      opacity: 0.75; filter: brightness(0.45) contrast(1.1);
+      will-change: transform; transition: transform 0.2s ease-out;
+      transform: scale(1.04);
+    }
+    .page-hero-bg.anim-ready { transform: scale(1); }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(11,17,23,0.8) 0%, rgba(11,17,23,0.3) 100%);
+    }
+    .page-hero-content {
+      position: relative; z-index: 2; max-width: 820px;
+      padding: 140px 0 60px;
+    }
+    .page-hero-content .eyebrow {
+      font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--primary-light); font-weight: 500; margin-bottom: 16px;
+      display: inline-block; border-left: 3px solid var(--primary); padding-left: 14px;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.1s;
+    }
+    .page-hero-content h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 700; line-height: 1.05; color: var(--white);
+      margin-bottom: 20px; letter-spacing: -1px;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.25s;
+    }
+    .page-hero-content p {
+      font-size: 1.1rem; color: rgba(255,255,255,0.8);
+      max-width: 640px; margin-bottom: 16px; line-height: 1.7;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.4s;
+    }
+    .page-hero-content .hero-cta {
+      opacity: 0; animation: fadeInUp 0.7s ease forwards 0.55s;
+      display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- CLIENT NAV CARDS ---------- */
+    .client-nav-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 44px;
+    }
+    .client-nav-card {
+      background: var(--white); border-radius: 8px; padding: 32px 24px;
+      border: 1px solid rgba(0,0,0,0.04); transition: var(--transition-slow);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      cursor: pointer; text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .client-nav-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+    }
+    .client-nav-card:hover::before { transform: scaleX(1); }
+    .client-nav-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,0.06); border-color: var(--primary-light); }
+    .client-nav-card .logo-img {
+      max-width: 130px; max-height: 60px; width: auto; height: auto;
+      object-fit: contain; filter: grayscale(0.4) opacity(0.8);
+      transition: var(--transition-slow); margin-bottom: 8px;
+    }
+    .client-nav-card:hover .logo-img { filter: grayscale(0) opacity(1); transform: scale(1.04); }
+    .client-nav-card h4 { font-family: var(--font-heading); font-size: 1.1rem; margin: 4px 0; }
+    .client-nav-card p { color: #2d3a47; font-size: 0.85rem; margin-bottom: 8px; }
+    .client-nav-card .link {
+      font-weight: 600; color: var(--primary); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    .client-nav-card .link i { transition: transform 0.25s ease; }
+    .client-nav-card .link:hover i { transform: translateX(6px); }
+
+    /* ---------- CLIENT CASE SECTIONS ---------- */
+    .client-case {
+      padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .client-case:last-of-type { border-bottom: none; }
+    .client-case .case-header {
+      display: grid; grid-template-columns: 160px 1fr; gap: 30px;
+      align-items: center; margin-bottom: 30px;
+    }
+    .client-case .case-header .logo-img {
+      max-width: 160px; max-height: 70px; width: 100%; height: auto;
+      object-fit: contain;
+    }
+    .client-case .case-header .label {
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--primary); font-weight: 600;
+    }
+    .client-case .case-header h2 {
+      font-family: var(--font-heading); font-size: clamp(1.8rem,3vw,2.6rem);
+      margin: 2px 0 4px;
+    }
+    .client-case .case-header .intro-text { color: #2d3a47; max-width: 600px; }
+
+    .client-case .work-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;
+    }
+    .client-case .work-card {
+      background: var(--white); border-radius: 8px; padding: 20px 24px;
+      border: 1px solid rgba(0,0,0,0.04); transition: var(--transition-slow);
+    }
+    .client-case .work-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.05); border-color: var(--primary-light); }
+    .client-case .work-card .cat { font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; color: var(--primary); font-weight: 600; }
+    .client-case .work-card h5 { font-family: var(--font-heading); font-size: 1rem; margin: 4px 0 6px; }
+    .client-case .work-card p { color: #2d3a47; font-size: 0.9rem; line-height: 1.5; }
+
+    .client-case .supporting-img {
+      margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .client-case .supporting-img .img-box {
+      height: 200px; border-radius: 8px; background-size: cover; background-position: center;
+      transition: var(--transition-slow); position: relative; overflow: hidden;
+    }
+    .client-case .supporting-img .img-box:hover { transform: scale(1.01); }
+    .client-case .supporting-img .img-box .img-label {
+      position: absolute; bottom: 12px; left: 16px;
+      font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--white); background: rgba(0,0,0,0.5); padding: 4px 14px;
+      border-radius: 20px; backdrop-filter: blur(4px);
+    }
+
+    .client-case .highlights-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 30px;
+    }
+    .client-case .highlights-grid .hl-item {
+      background: var(--off-white); padding: 16px 18px; border-radius: 6px;
+      border-left: 3px solid var(--primary);
+    }
+    .client-case .highlights-grid .hl-item .hl-label { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 600; letter-spacing: 1px; }
+    .client-case .highlights-grid .hl-item .hl-value { font-weight: 500; color: var(--dark); margin-top: 2px; }
+
+    /* ---------- CAPABILITIES ---------- */
+    .cap-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; margin-top: 44px;
+    }
+    .cap-card {
+      background: var(--white); padding: 28px 22px; border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.04); transition: var(--transition-slow);
+      text-align: center;
+    }
+    .cap-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,0.06); border-color: var(--primary-light); }
+    .cap-card .icon { font-size: 2.4rem; color: var(--primary); margin-bottom: 12px; display: block; }
+    .cap-card h4 { font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 6px; }
+    .cap-card ul { list-style: none; font-size: 0.9rem; color: #2d3a47; }
+    .cap-card ul li { padding: 2px 0; }
+
+    /* ---------- DARK RELIABILITY SECTION ---------- */
+    .dark-section {
+      background: var(--dark); color: var(--white); padding: 90px 0;
+    }
+    .dark-section .section-title { color: var(--white); }
+    .dark-section .section-sub { color: rgba(255,255,255,0.6); }
+    .reliability-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; margin-top: 44px;
+    }
+    .reliability-item { text-align: center; border-left: 2px solid var(--primary); padding-left: 24px; }
+    .reliability-item h3 { font-family: var(--font-heading); font-size: 1.6rem; color: var(--primary); }
+    .reliability-item p { color: rgba(255,255,255,0.6); font-size: 0.95rem; margin-top: 4px; }
+
+    /* ---------- CTA BANNER ---------- */
+    .cta-banner {
+      background: url('image4.png') center center / cover no-repeat;
+      position: relative; padding: 90px 20px; text-align: center;
+    }
+    .cta-banner-overlay {
+      position: absolute; inset: 0; background: rgba(11,17,23,0.8);
+    }
+    .cta-banner .container { position: relative; z-index: 2; }
+    .cta-banner h2 { font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem); color: var(--white); margin-bottom: 12px; }
+    .cta-banner p { color: rgba(255,255,255,0.7); max-width: 560px; margin: 0 auto 32px; font-size: 1.05rem; }
+    .cta-banner .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      padding: 60px 0 30px; border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px;
+    }
+    .footer .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .footer .footer-brand img { height: 32px; width: auto; }
+    .footer h4 { color: var(--white); font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 16px; }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 8px; }
+    .footer ul a { color: rgba(255,255,255,0.5); text-decoration: none; transition: var(--transition); font-size: 0.95rem; }
+    .footer ul a:hover { color: var(--white); padding-left: 4px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; }
+
+
+/* CLIENTS PAGE ENHANCEMENTS */
+.trust-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.trust-stat{padding:22px 24px;border:1px solid var(--border-light);border-radius:8px;background:#fff}
+.trust-stat strong{display:block;font:700 2rem var(--font-heading);color:var(--primary)}
+.trust-stat span{font-size:.82rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:#536170}
+.logo-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.logo-wall-card{min-height:150px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;border:1px solid var(--border-light);border-radius:10px;text-decoration:none;color:var(--dark);transition:var(--transition-slow)}
+.logo-wall-card:hover{transform:translateY(-6px);border-color:var(--primary-light);box-shadow:0 16px 36px rgba(11,17,23,.08)}
+.logo-wall-card img{max-width:190px;max-height:65px;object-fit:contain;filter:grayscale(1);opacity:.72;transition:var(--transition)}
+.logo-wall-card:hover img{filter:grayscale(0);opacity:1;transform:scale(1.04)}
+.logo-wall-card span{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:#697582}
+.logo-marquee{position:relative;overflow:hidden;margin-top:28px;padding:20px 0;background:#fff}
+.logo-marquee:before,.logo-marquee:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:90px;pointer-events:none}
+.logo-marquee:before{left:0;background:linear-gradient(90deg,#fff,transparent)}
+.logo-marquee:after{right:0;background:linear-gradient(270deg,#fff,transparent)}
+.marquee-track{display:flex;align-items:center;gap:90px;width:max-content;animation:clientMarquee 24s linear infinite}
+.marquee-track img{width:150px;height:52px;object-fit:contain;filter:grayscale(1);opacity:.62}
+.logo-marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes clientMarquee{to{transform:translateX(-50%)}}
+.client-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:42px;align-items:start}
+.client-side-nav{position:sticky;top:110px;border-left:1px solid rgba(0,0,0,.12);padding:8px 0}
+.client-side-nav a{display:block;position:relative;padding:13px 18px;color:#687482;text-decoration:none;font-weight:600;font-size:.9rem;transition:var(--transition)}
+.client-side-nav a:before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:3px;background:var(--primary);transform:scaleY(0);transition:transform .3s ease}
+.client-side-nav a.active{color:var(--dark)}
+.client-side-nav a.active:before{transform:scaleY(1)}
+.client-case{scroll-margin-top:95px;padding:74px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.case-top{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-bottom:30px}
+.case-brand{display:flex;align-items:center;gap:20px;margin-bottom:14px}
+.case-brand img{width:150px;height:65px;object-fit:contain}
+.case-brand .label{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--primary);font-weight:700}
+.case-brand h2{font:700 clamp(1.8rem,3vw,2.6rem) var(--font-heading)}
+.case-description{color:#465462;max-width:620px}
+.facility-photo{height:310px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(135deg,#263746,#73818c)}
+.facility-photo img{width:100%;height:125%;object-fit:cover;position:absolute;top:-12%;left:0;will-change:transform}
+.facility-photo:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.photo-caption{position:absolute;z-index:2;bottom:16px;left:18px;color:#fff;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase}
+.work-panel{background:#fff;border:1px solid var(--border-light);border-radius:10px;padding:28px;margin-top:22px}
+.work-panel-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.work-panel h3{font:700 1.35rem var(--font-heading)}
+.scope-status{font-size:.72rem;color:#8b5b18;background:#fff5df;border:1px solid #f0d9a8;padding:6px 10px;border-radius:30px}
+.scope-list{padding-left:20px;color:#455260;display:grid;gap:8px}
+.discipline-chips{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.discipline-chip{border:1px solid rgba(217,99,95,.28);background:rgba(217,99,95,.07);color:#9c403c;border-radius:30px;padding:7px 12px;font-size:.78rem;font-weight:600}
+.case-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.case-meta div{background:var(--off-white);padding:14px 16px;border-radius:6px}
+.case-meta small{display:block;color:var(--primary);font-size:.67rem;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.case-meta strong{display:block;margin-top:3px;font-size:.9rem;color:var(--dark)}
+.case-details{overflow:hidden;max-height:0;opacity:0;transition:max-height .65s ease,opacity .35s ease}
+.case-details.open{max-height:1800px;opacity:1}
+.case-toggle{display:inline-flex;align-items:center;gap:9px;margin-top:18px;border:1px solid rgba(0,0,0,.18);background:transparent;padding:11px 17px;border-radius:4px;color:var(--dark);font-weight:600;cursor:pointer;transition:var(--transition)}
+.case-toggle:hover{background:var(--dark);color:#fff}
+.case-toggle i{transition:transform .3s}
+.case-toggle[aria-expanded="true"] i{transform:rotate(180deg)}
+.industries-band{background:var(--dark);color:#fff;padding:54px 0}
+.industry-tags{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.industry-tags span{border:1px solid rgba(255,255,255,.2);padding:11px 18px;border-radius:30px;color:rgba(255,255,255,.85);font-size:.9rem}
+.scope-note{font-size:.82rem;color:#687482;margin-top:14px}
+@media(max-width:900px){.client-layout{grid-template-columns:1fr;gap:18px}.client-side-nav{position:relative;top:auto;display:flex;overflow-x:auto;border-left:0;border-bottom:1px solid rgba(0,0,0,.12);padding:0}.client-side-nav a{white-space:nowrap}.client-side-nav a:before{left:12px;right:12px;top:auto;bottom:-1px;width:auto;height:3px;transform:scaleX(0)}.client-side-nav a.active:before{transform:scaleX(1)}.case-top{grid-template-columns:1fr}.facility-photo{height:260px}}
+@media(max-width:640px){.trust-stats,.logo-wall{grid-template-columns:1fr}.trust-stat{text-align:center}.case-meta{grid-template-columns:1fr}.work-panel{padding:20px}.marquee-track{gap:55px}.marquee-track img{width:120px}.logo-marquee:before,.logo-marquee:after{width:35px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.facility-photo img{transform:none!important}.case-details{transition:none}}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      .client-nav-grid { grid-template-columns: repeat(2,1fr); }
+      .cap-grid { grid-template-columns: repeat(2,1fr); }
+      .reliability-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .client-case .case-header { grid-template-columns: 1fr; gap: 12px; text-align: center; }
+      .client-case .case-header .logo-img { margin: 0 auto; }
+      .client-case .work-grid { grid-template-columns: 1fr; }
+      .client-case .supporting-img { grid-template-columns: 1fr; }
+      .client-case .highlights-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; flex-direction: column; background: var(--dark-2);
+        padding: 30px 24px; position: absolute; top: 70px; left: 0; right: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.05); gap: 20px;
+        border-radius: 0 0 8px 8px; max-height: calc(100vh - 90px); overflow-y: auto;
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .logo-copy .brand-tagline { display: none; }
+      .book-appt span.label-full { display: none; }
+      .dropdown-menu {
+        position: static; background: transparent; backdrop-filter: none;
+        border: none; box-shadow: none; padding: 4px 0 0 16px;
+        margin-top: 12px; opacity: 1; visibility: visible;
+        transform: none; transition: none; display: none;
+        border-left: 2px solid rgba(255,255,255,0.1);
+      }
+      .dropdown.active .dropdown-menu { display: block; }
+      .dropdown > a i { display: none; }
+      .dropdown-menu li a { padding: 12px 16px; }
+      .client-nav-grid { grid-template-columns: 1fr; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .reliability-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .floating-actions-left { left: 12px; bottom: 80px; }
+      .fab-left { width: 44px; height: 44px; font-size: 1.1rem; }
+      .fab-left .fab-tooltip-left { display: none; }
+      .page-hero-content { padding: 120px 0 40px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .section-padding { padding: 60px 0; }
+    }
+
+    /* ---------- REVEAL ANIMATIONS ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+    .stagger-children>* { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .stagger-children.visible>*:nth-child(1) { transition-delay: 0.05s; }
+    .stagger-children.visible>*:nth-child(2) { transition-delay: 0.12s; }
+    .stagger-children.visible>*:nth-child(3) { transition-delay: 0.19s; }
+    .stagger-children.visible>*:nth-child(4) { transition-delay: 0.26s; }
+    .stagger-children.visible>*:nth-child(5) { transition-delay: 0.33s; }
+    .stagger-children.visible>*:nth-child(6) { transition-delay: 0.4s; }
+    .stagger-children.visible>* { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children>*,
+      .page-hero-content .eyebrow, .page-hero-content h1, .page-hero-content p, .page-hero-content .hero-cta {
+        opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important;
+      }
+      .page-hero-bg { transform: scale(1) !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== SCROLL PROGRESS ========== -->
+  <div class="scroll-progress" id="scrollProgress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--primary),var(--primary-light));z-index:1100;transition:width 0.1s ease-out;"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Gee Tech Service logo" id="logoImg" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-block';">
+        <span class="logo-text-fallback" id="logoFallback">GEE <span>TECH</span></span>
+        <span class="logo-copy">
+          <span class="brand-name">GEE <span>TECH</span> SERVICE</span>
+          <span class="brand-tagline">Skilled Hands, Solid Results</span>
+        </span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown" id="servicesDropdown">
+          <a href="#" id="dropdownToggle">Services <i class="bi bi-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="instrumentation.html">Instrumentation</a></li>
+            <li><a href="electrical.html">Electrical</a></li>
+            <li><a href="mechanical.html">Mechanical</a></li>
+            <li><a href="container-works.html">Container Works</a></li>
+          </ul>
+        </li>
+        <li><a href="clients.html" class="active">Clients</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://www.typeform.com/try/landingpage?&tf_campaign=T2-Generic-LandingPage-English-Desktop_419251130&tf_source=bing&tf_medium=paid&tf_content=1319416328139398_&tf_term=website%20template&tf_dv=c&tf_matchtype=p&tf_adposition=&tf_location=148859" target="_blank" rel="noopener" class="book-appt">
+          <i class="bi bi-calendar-check"></i><span class="label-full">Book Appointment</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== FLOATING ACTIONS (LEFT) ========== -->
+  <div class="floating-actions-left">
+    <a href="#" class="fab-left fab-call-left" aria-label="Call">
+      <i class="bi bi-telephone-fill"></i>
+      <span class="fab-tooltip-left">Call Now</span>
+    </a>
+    <a href="#" class="fab-left fab-whatsapp-left" aria-label="WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+      <span class="fab-tooltip-left">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="page-hero">
+    <div class="page-hero-bg" id="heroBg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content">
+      <span class="eyebrow">OUR CLIENTS</span>
+      <h1>Trusted in Demanding Industrial Environments.</h1>
+      <p>Gee Tech Service works with industrial organizations where dependable field execution, technical discipline and practical site experience matter. Our multidisciplinary capabilities support demanding operating environments across four service disciplines.</p>
+      <div class="hero-cta">
+        <a href="#client-nav" class="btn-primary">Explore Our Clients <i class="bi bi-arrow-down"></i></a>
+        <a href="index.html#contact" class="btn-outline-light">Work With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTRODUCTION, LOGO WALL & CLIENT CASE STUDIES ========== -->
+  <section class="section-padding" id="client-nav">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">TRUSTED PARTNERSHIPS</span>
+        <h2 class="section-title">Supporting Demanding Industrial Environments</h2>
+        <p class="section-sub">Gee Tech Service provides multidisciplinary technical support across Mechanical, Electrical, Instrumentation and Container Works.</p>
+        <p style="color:#536170;max-width:760px;margin-top:12px;">With 25 years of industry experience, we support businesses across their project lifecycle — from installation and commissioning to maintenance and breakdown support.</p>
+      </div>
+      <div class="trust-stats reveal">
+        <div class="trust-stat"><strong>3</strong><span>Major Clients Featured</span></div>
+        <div class="trust-stat"><strong>Long-term</strong><span>Partnership Focus</span></div>
+        <div class="trust-stat"><strong>4</strong><span>Disciplines Delivered</span></div>
+      </div>
+      <div class="logo-wall stagger-children">
+        <a class="logo-wall-card" href="#orchid-pharma"><img src="Orchid Pharma.png" alt="Orchid Pharma logo"><span>Pharmaceuticals</span></a>
+        <a class="logo-wall-card" href="#covestro"><img src="Covestro.png" alt="Covestro logo"><span>Advanced materials</span></a>
+        <a class="logo-wall-card" href="#arkema"><img src="Arkema.png" alt="Arkema logo"><span>Specialty materials</span></a>
+      </div>
+      <div class="logo-marquee" aria-label="Featured client logos"><div class="marquee-track">
+        <img src="Orchid Pharma.png" alt="Orchid Pharma"><img src="Covestro.png" alt="Covestro"><img src="Arkema.png" alt="Arkema">
+        <img src="Orchid Pharma.png" alt="Orchid Pharma"><img src="Covestro.png" alt="Covestro"><img src="Arkema.png" alt="Arkema">
+      </div></div>
+      <p class="scope-note">Client names are presented as organizations served. Project-specific scope, dates and outcomes should be added only after confirmation.</p>
+    </div>
+  </section>
+
+  <section class="section-padding" style="background:var(--off-white);padding-top:65px;">
+    <div class="container">
+      <div class="reveal"><span class="section-label">CLIENT EXPERIENCE</span><h2 class="section-title">Organizations We Support</h2>
+        <p class="section-sub">Explore the client profiles. Detailed project scope is intentionally marked for confirmation rather than assumed.</p></div>
+      <div class="client-layout" style="margin-top:34px;">
+        <nav class="client-side-nav" aria-label="Client sections">
+          <a href="#orchid-pharma" class="active">Orchid Pharma</a><a href="#covestro">Covestro</a><a href="#arkema">Arkema</a>
+        </nav>
+        <div class="client-cases">
+          <article class="client-case" id="orchid-pharma">
+            <div class="case-top"><div>
+              <div class="case-brand"><img src="Orchid Pharma.png" alt="Orchid Pharma logo"><div><span class="label">CLIENT 01</span><h2>Orchid Pharma</h2></div></div>
+              <p class="case-description">Orchid Pharma is a pharmaceutical organization featured among the organizations served by Gee Tech Service. Our work is guided by site requirements and practical field execution.</p>
+              <button class="case-toggle" type="button" aria-expanded="false" aria-controls="orchid-details">Explore client details <i class="bi bi-chevron-down"></i></button>
+            </div><div class="facility-photo" data-parallax><img src="image-pharma-1.jpg" alt="Industrial facility environment for Orchid Pharma" onerror="this.style.display='none'"><span class="photo-caption">Pharmaceutical industry</span></div></div>
+            <div class="case-details" id="orchid-details"><div class="work-panel">
+              <div class="work-panel-head"><h3>Work Done</h3><span class="scope-status">Project scope: confirmation required</span></div>
+              <ul class="scope-list"><li>[Confirm the specific installation, maintenance or project activity performed.]</li><li>[Confirm the equipment, system or facility area involved.]</li><li>[Add testing, commissioning or handover activity only if completed.]</li></ul>
+              <div class="discipline-chips"><span class="discipline-chip">Instrumentation — confirm</span><span class="discipline-chip">Electrical — confirm</span><span class="discipline-chip">Mechanical — confirm</span><span class="discipline-chip">Container — confirm</span></div>
+              <div class="case-meta"><div><small>Duration / Year</small><strong>[Confirm project period]</strong></div><div><small>Outcome</small><strong>[Add verified outcome only]</strong></div></div>
+              <p class="scope-note">Replace bracketed items with actual scope before publishing. Remove disciplines not involved in this engagement.</p>
+            </div></div>
+          </article>
+          <article class="client-case" id="covestro">
+            <div class="case-top"><div>
+              <div class="case-brand"><img src="Covestro.png" alt="Covestro logo"><div><span class="label">CLIENT 02</span><h2>Covestro</h2></div></div>
+              <p class="case-description">Covestro is a global materials company featured among the organizations served by Gee Tech Service. Support is shaped around practical technical execution and site-specific requirements.</p>
+              <button class="case-toggle" type="button" aria-expanded="false" aria-controls="covestro-details">Explore client details <i class="bi bi-chevron-down"></i></button>
+            </div><div class="facility-photo" data-parallax><img src="image-covestro-1.jpg" alt="Industrial facility environment for Covestro" onerror="this.style.display='none'"><span class="photo-caption">Advanced materials</span></div></div>
+            <div class="case-details" id="covestro-details"><div class="work-panel">
+              <div class="work-panel-head"><h3>Work Done</h3><span class="scope-status">Project scope: confirmation required</span></div>
+              <ul class="scope-list"><li>[Confirm the specific installation, maintenance or project activity performed.]</li><li>[Confirm the equipment, system or facility area involved.]</li><li>[Add testing, commissioning or handover details only if verified.]</li></ul>
+              <div class="discipline-chips"><span class="discipline-chip">Instrumentation — confirm</span><span class="discipline-chip">Electrical — confirm</span><span class="discipline-chip">Mechanical — confirm</span><span class="discipline-chip">Container — confirm</span></div>
+              <div class="case-meta"><div><small>Duration / Year</small><strong>[Confirm project period]</strong></div><div><small>Outcome</small><strong>[Add verified outcome only]</strong></div></div>
+              <p class="scope-note">Replace bracketed items with actual scope before publishing. Remove disciplines not involved in this engagement.</p>
+            </div></div>
+          </article>
+          <article class="client-case" id="arkema">
+            <div class="case-top"><div>
+              <div class="case-brand"><img src="Arkema.png" alt="Arkema logo"><div><span class="label">CLIENT 03</span><h2>Arkema</h2></div></div>
+              <p class="case-description">Arkema is a global specialty materials company featured among the organizations served by Gee Tech Service. Our approach emphasizes field experience and technical execution aligned with site needs.</p>
+              <button class="case-toggle" type="button" aria-expanded="false" aria-controls="arkema-details">Explore client details <i class="bi bi-chevron-down"></i></button>
+            </div><div class="facility-photo" data-parallax><img src="image-arkema-1.jpg" alt="Industrial facility environment for Arkema" onerror="this.style.display='none'"><span class="photo-caption">Specialty materials</span></div></div>
+            <div class="case-details" id="arkema-details"><div class="work-panel">
+              <div class="work-panel-head"><h3>Work Done</h3><span class="scope-status">Project scope: confirmation required</span></div>
+              <ul class="scope-list"><li>[Confirm the specific installation, maintenance or project activity performed.]</li><li>[Confirm the equipment, system or facility area involved.]</li><li>[Add testing, commissioning or handover details only if verified.]</li></ul>
+              <div class="discipline-chips"><span class="discipline-chip">Instrumentation — confirm</span><span class="discipline-chip">Electrical — confirm</span><span class="discipline-chip">Mechanical — confirm</span><span class="discipline-chip">Container — confirm</span></div>
+              <div class="case-meta"><div><small>Duration / Year</small><strong>[Confirm project period]</strong></div><div><small>Outcome</small><strong>[Add verified outcome only]</strong></div></div>
+              <p class="scope-note">Replace bracketed items with actual scope before publishing. Remove disciplines not involved in this engagement.</p>
+            </div></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="industries-band"><div class="container reveal" style="text-align:center;">
+    <span class="section-label" style="color:var(--primary-light);">INDUSTRIES</span>
+    <h2 class="section-title" style="color:#fff;margin-bottom:8px;">Experience Across Industrial Sectors</h2>
+    <p style="color:rgba(255,255,255,.65);">Technical support for demanding production and operating environments.</p>
+    <div class="industry-tags"><span>Pharmaceuticals</span><span>Polymers</span><span>Specialty Materials</span></div>
+  </div></section>
+
+  <!-- ========== TECHNICAL CAPABILITIES ========== -->
+  <section class="section-padding" style="background:var(--off-white);">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">OUR CAPABILITIES</span>
+        <h2 class="section-title">Our Technical Capabilities</h2>
+        <p class="section-sub">Our multidisciplinary expertise allows us to support industrial requirements across multiple technical disciplines.</p>
+      </div>
+      <div class="cap-grid stagger-children">
+        <div class="cap-card"><span class="icon"><i class="bi bi-hdd-stack"></i></span><h4>Instrumentation</h4><ul><li>Installation</li><li>Wiring</li><li>Calibration</li><li>IC Panel Works</li><li>Commissioning</li></ul></div>
+        <div class="cap-card"><span class="icon"><i class="bi bi-lightning-charge"></i></span><h4>Electrical</h4><ul><li>Panel Work</li><li>Panel Erection</li><li>Cable Tray Work</li><li>Cable Laying &amp; Dressing</li><li>Termination</li></ul></div>
+        <div class="cap-card"><span class="icon"><i class="bi bi-gear"></i></span><h4>Mechanical</h4><ul><li>Equipment Positioning</li><li>MS Pipeline Erection</li><li>Fabrication</li><li>Welding</li><li>Painting</li><li>Equipment Shifting &amp; Erection</li></ul></div>
+        <div class="cap-card"><span class="icon"><i class="bi bi-box-seam"></i></span><h4>Container Works</h4><ul><li>Fabrication</li><li>Modification</li><li>Erection &amp; Positioning</li><li>Shifting &amp; Relocation</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RELIABILITY SECTION (DARK) ========== -->
+  <section class="dark-section">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label" style="color:var(--primary-light);">BUILT ON RELIABILITY</span>
+        <h2 class="section-title">Built on Reliability</h2>
+        <p class="section-sub">Our approach combines practical field experience, technical discipline and attention to site requirements to deliver dependable technical support.</p>
+      </div>
+      <div class="reliability-grid stagger-children">
+        <div class="reliability-item"><h3>Reliability</h3><p>Consistent execution focused on dependable results.</p></div>
+        <div class="reliability-item"><h3>Precision</h3><p>Attention to detail throughout technical execution.</p></div>
+        <div class="reliability-item"><h3>Experience</h3><p>25+ years of practical industry experience.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <section class="cta-banner">
+    <div class="cta-banner-overlay"></div>
+    <div class="container">
+      <h2>Become Our Next Success Story.</h2>
+      <p>Bring us your industrial project requirements. Let’s discuss how Gee Tech Service can support your next stage of work.</p>
+      <div class="btn-group">
+        <a href="index.html#contact" class="btn-primary">Contact Us <i class="bi bi-arrow-right"></i></a>
+        <a href="#" class="btn-outline-light">WhatsApp Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT STRIP ========== -->
+  <section class="contact-strip" style="background:var(--dark-2);padding:40px 0;border-top:1px solid rgba(255,255,255,0.05);">
+    <div class="container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;">
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">CALL US</h5><p style="color:rgba(255,255,255,0.5);">[PHONE NUMBER]</p></div>
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">EMAIL</h5><p style="color:rgba(255,255,255,0.5);">[EMAIL ADDRESS]</p></div>
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">LOCATION</h5><p style="color:rgba(255,255,255,0.5);">[COMPANY ADDRESS]</p></div>
+      <div><h5 style="color:var(--white);font-family:var(--font-heading);font-size:1rem;margin-bottom:4px;">WORKING HOURS</h5><p style="color:rgba(255,255,255,0.5);">Mon–Sat, 9:00 AM – 6:00 PM</p></div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img src="logo.png" alt="Gee Tech Service logo" onerror="this.style.display='none';"><h4 style="margin-bottom:0;">GEE TECH SERVICE</h4></div>
+          <p style="font-size:0.95rem;max-width:280px;">Skilled Hands, Solid Results — MEI solutions since 1998.</p>
+        </div>
+        <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="clients.html">Clients</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        <div><h4>Services</h4><ul><li><a href="instrumentation.html">Instrumentation</a></li><li><a href="electrical.html">Electrical</a></li><li><a href="mechanical.html">Mechanical</a></li><li><a href="container-works.html">Container Works</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>[PHONE NUMBER]</li><li>[EMAIL ADDRESS]</li><li>[COMPANY ADDRESS]</li><li><a href="#">WhatsApp</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Gee Tech Service. All Rights Reserved.</span><span>Designed for industrial excellence.</span></div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    (function() {
+      // navbar scroll
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+      // scroll progress
+      const scrollProgress = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', () => {
+        const st = window.scrollY, dh = document.documentElement.scrollHeight - window.innerHeight;
+        scrollProgress.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+      });
+
+      // hero parallax & scale
+      const heroBg = document.getElementById('heroBg');
+      window.addEventListener('scroll', () => {
+        if (heroBg) heroBg.style.transform = 'translateY(' + (window.scrollY * 0.12) + 'px) scale(1)';
+      });
+      setTimeout(() => { if (heroBg) heroBg.classList.add('anim-ready'); }, 300);
+
+      // hamburger
+      const hamburger = document.getElementById('hamburger'), navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        hamburger.classList.toggle('active');
+        if (window.innerWidth <= 768) document.getElementById('servicesDropdown').classList.remove('active');
+      });
+
+      // dropdown toggle (mobile)
+      const dropdownToggle = document.getElementById('dropdownToggle'), dropdown = document.getElementById('servicesDropdown');
+      if (dropdownToggle && dropdown) {
+        dropdownToggle.addEventListener('click', function(e) {
+          if (window.innerWidth <= 768) { e.preventDefault(); e.stopPropagation(); dropdown.classList.toggle('active'); }
+        });
+        document.addEventListener('click', function(e) { if (!dropdown.contains(e.target)) dropdown.classList.remove('active'); });
+      }
+
+      // close nav on link click (except dropdown toggle)
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        if (link === dropdownToggle) return;
+        link.addEventListener('click', () => { navLinks.classList.remove('open'); hamburger.classList.remove('active'); dropdown.classList.remove('active'); });
+      });
+
+
+      // Expand and collapse client detail panels.
+      document.querySelectorAll('.case-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+          const panel = document.getElementById(button.getAttribute('aria-controls'));
+          const open = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!open));
+          panel.classList.toggle('open', !open);
+          button.innerHTML = open ? 'Explore client details <i class="bi bi-chevron-down"></i>' : 'Hide client details <i class="bi bi-chevron-down"></i>';
+        });
+      });
+
+      // Sticky client navigation scroll-spy.
+      const clientSections = document.querySelectorAll('.client-case[id]');
+      const clientLinks = document.querySelectorAll('.client-side-nav a');
+      const clientSpy = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) clientLinks.forEach(link => link.classList.toggle('active', link.hash === '#' + entry.target.id));
+        });
+      }, {rootMargin:'-28% 0px -58% 0px'});
+      clientSections.forEach(section => clientSpy.observe(section));
+
+      // Gentle parallax on client facility imagery.
+      const facilityFrames = document.querySelectorAll('[data-parallax]');
+      const updateFacilityParallax = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        facilityFrames.forEach(frame => {
+          const rect = frame.getBoundingClientRect();
+          const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.045;
+          const img = frame.querySelector('img');
+          if (img) img.style.transform = 'translateY(' + Math.max(-28, Math.min(28, offset)) + 'px)';
+        });
+      };
+      window.addEventListener('scroll', updateFacilityParallax, {passive:true});
+      updateFacilityParallax();
+
+      // reveal observer
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => revealObs.observe(el));
+
+      // smooth scroll for internal anchors
+      document.querySelectorAll('a[href^="#"], a[href^="index.html#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href'), hash = href.includes('#') ? '#' + href.split('#')[1] : null;
+          if (!hash) return;
+          const target = document.querySelector(hash);
+          if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); navLinks.classList.remove('open'); hamburger.classList.remove('active'); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
